@@ -51,7 +51,17 @@ _Pendiente (CPO)._
 _Pendiente (CMO)._
 
 ### 5. Descripción del trabajo realizado
-_Pendiente (todos)._
+**Organización.** Repartimos los siete roles entre los cuatro integrantes. Cada uno se encarga de las páginas de su área, de su perfil y de su parte de este documento.
+
+**Estructura.** `index.html` está en la raíz para que GitHub Pages lo muestre como portada. Las demás páginas están en `public/`, los estilos en `css/`, los scripts en `js/` y las imágenes en `images/`.
+
+**Proceso.** Primero se crearon las carpetas y todas las páginas con el menú y un texto provisional, para que no hubiera enlaces rotos. Después se publicó la web, y cada integrante completa sus páginas sobre esa base.
+
+**Tareas de cada integrante:**
+- **Salvador Abt:** repositorio, estructura, portada, página de equipo con el organigrama, perfil personal, publicación en GitHub Pages y esquema del README. Usó Claude (IA) para generar y revisar el código y los textos.
+- **Pablo Cabezas:** _pendiente._
+- **Pablo Oliveri:** _pendiente._
+- **Ian San Frutos:** _pendiente._
 
 ### 6. Problemas encontrados
 - **GitHub rechazó la primera subida (error GH007).** Los commits llevaban un correo que la cuenta tenía protegido. Se solucionó desactivando en los ajustes de GitHub el bloqueo de subidas que muestran el correo.
