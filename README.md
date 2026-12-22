@@ -11,9 +11,9 @@ Práctica 2 de Fundamentos de Ingeniería Informática, UFV. Grupo B2 1.
 | Integrante | Usuario de GitHub | Rol |
 |---|---|---|
 | Salvador Abt | salvaabt | CEO y COO |
-| Pablo Cabezas | Pendiente | Pendiente |
-| Pablo Oliveri | Pendiente | Pendiente |
-| Ian San Frutos | Pendiente | Pendiente |
+| Pablo Cabezas | Pendiente | CPO y CFO |
+| Pablo Oliveri | Pendiente | CTO |
+| Ian San Frutos | Pendiente | CMO y UX/UI Lead |
 
 ## Mapa de navegación (sitemap)
 
@@ -37,9 +37,9 @@ _Pendiente (CPO)._
 
 ### 2. Criterios de asignación de roles
 - **Salvador Abt, CEO y COO:** asume las decisiones importantes del proyecto y la organización del tiempo, las tareas y los problemas que surgen. Eligió este rol porque considera que son sus puntos fuertes.
-- **Pablo Cabezas:** _pendiente._
-- **Pablo Oliveri:** _pendiente._
-- **Ian San Frutos:** _pendiente._
+- **Pablo Cabezas, CPO y CFO:** _pendiente._
+- **Pablo Oliveri, CTO:** _pendiente._
+- **Ian San Frutos, CMO y UX/UI Lead:** _pendiente._
 
 ### 3. Tecnologías utilizadas
 - **HTML:** estructura y contenido de las páginas.
