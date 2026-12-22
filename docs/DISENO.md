@@ -27,6 +27,13 @@ Pintadas como azulejos: línea azul cobalto sobre blanco, con toques de amarillo
 
 > Ilustración de azulejo pintado a mano, línea azul cobalto sobre esmalte blanco, aguadas celestes y pequeños toques de amarillo y verde. [Qué aparece]. Centrado, sin fondo, sin marco y sin texto.
 
+## Animaciones
+Están en `js/animaciones.js`, comentadas por bloques. Todas usan la misma idea: pasar de bloques a nítido.
+
+- Para que una imagen se reconstruya al llegar a ella, se mete en `<div class="azulejo">` y se define su copia pequeña en `--mini` (ver `.llave` en el CSS).
+- Las páginas interiores no cargan este archivo. Si hace falta, se añade `<script src="../js/animaciones.js" defer></script>` en el `<head>`.
+- Pocas y con motivo: si no ayuda a entender algo, mejor sin animación.
+
 ## Por hacer (Ian)
 - Ilustraciones para `startup.html`, `blog.html` y `socios.html`.
 - Icono de la pestaña e imagen para compartir el enlace.
