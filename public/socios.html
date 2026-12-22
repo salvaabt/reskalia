@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
   <header class="cabecera">
     <a class="logo" href="../index.html">Reskalia</a>
     <nav aria-label="Principal">
@@ -22,9 +24,11 @@
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
     </nav>
+    <!-- En el móvil, este enlace baja al menú del pie -->
+    <a class="ir-al-menu" href="#menu">Menú</a>
   </header>
 
-  <main>
+  <main id="contenido">
     <section class="bloque">
       <h1>Socios</h1>
       <p>Página en construcción.</p>
@@ -32,6 +36,18 @@
   </main>
 
   <footer class="pie">
+    <nav id="menu" aria-label="Todas las páginas">
+      <ul>
+        <li><a href="producto.html">Producto</a></li>
+        <li><a href="calculadora.html">Calculadora</a></li>
+        <li><a href="startup.html">Startup</a></li>
+        <li><a href="equipo.html">Equipo</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="socios.html" aria-current="page">Socios</a></li>
+        <li><a href="faq-legal.html">Ayuda y legal</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
     <p>Reskalia es una startup ficticia creada para la asignatura Fundamentos de Ingeniería Informática (UFV).</p>
   </footer>
 </body>

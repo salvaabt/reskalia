@@ -1,124 +1,182 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap");
+/* Tipografías: Yeseva One para títulos y Alegreya Sans para el resto */
+@font-face { font-family: "Yeseva One"; src: url("fonts/yeseva-one-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 400; src: url("fonts/alegreya-sans-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Alegreya Sans"; font-weight: 700; src: url("fonts/alegreya-sans-latin-700-normal.woff2") format("woff2"); font-display: swap; }
 
 /* Colores de la marca: se cambian aquí y se actualizan en toda la web */
 :root {
-  --tinta: #17183b;
-  --fondo: #f3f4f8;
-  --blanco: #ffffff;
-  --azul: #3340e0;
-  --coral: #ff6b4a;
-  --gris: #565870;
-  --linea: #d5d7e3;
+  --cobalto: #133f8f;      /* textos, fondos fuertes */
+  --cobalto-hondo: #0d2c66; /* pie y texto sobre amarillo */
+  --esmalte: #fafbf8;      /* blanco de la cerámica */
+  --celeste: #dbe7f4;      /* fondos suaves */
+  --junta: #c4cdd6;        /* líneas entre azulejos */
+  --amarillo: #f5bd3d;     /* botones y avisos */
+  --margen: clamp(1.25rem, 4vw, 4rem);
+  --seccion: clamp(3.5rem, 8vw, 7rem);
 }
 
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
-  font-family: "Archivo", Arial, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  color: var(--tinta);
-  background: var(--fondo);
+  font-family: "Alegreya Sans", "Gill Sans", sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums;
+  color: var(--cobalto-hondo);
+  background: var(--esmalte);
 }
 
-h1, h2 { font-stretch: 115%; font-weight: 750; line-height: 1.1; text-wrap: balance; }
-h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin: 0 0 1.25rem; }
-h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 1.75rem; }
-h3 { font-size: 1.2rem; margin: 0 0 0.5rem; }
-p { max-width: 60ch; }
-a { color: var(--azul); }
-a:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+h1, h2, h3 { font-family: "Yeseva One", Georgia, serif; font-weight: 400; line-height: 1.08; text-wrap: balance; color: var(--cobalto); margin: 0; }
+h1 { font-size: clamp(2.6rem, 5.4vw, 5rem); }
+h2 { font-size: clamp(2.1rem, 4vw, 3.4rem); }
+h3 { font-size: clamp(1.45rem, 2.2vw, 1.9rem); }
+p { max-width: 62ch; margin: 0; text-wrap: pretty; }
+a { color: var(--cobalto); font-weight: 700; text-underline-offset: 0.2em; }
+a:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; box-shadow: 0 0 0 3px var(--amarillo); }
+::selection { color: var(--cobalto-hondo); background: var(--amarillo); }
+main { flex: 1; }
+img { display: block; max-width: 100%; height: auto; }
+
+.boton { display: inline-block; padding: 0.75rem 1.5rem; color: var(--cobalto-hondo); background: var(--amarillo); border-radius: 3px; text-decoration: none; }
+.boton:hover { background: #ffd062; }
+
+/* Solo se ve al llegar con el teclado */
+.saltar { position: absolute; left: var(--margen); top: -5rem; z-index: 2; padding: 0.75rem 1rem; background: var(--amarillo); }
+.saltar:focus { top: 0.5rem; }
 
 /* Cabecera y menú */
-.cabecera {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  padding: 1rem 5vw;
-  background: var(--blanco);
-  border-bottom: 1px solid var(--linea);
-}
-.logo { font-size: 1.4rem; font-weight: 800; font-stretch: 125%; color: var(--tinta); text-decoration: none; }
-.cabecera ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 0; padding: 0; list-style: none; }
-.cabecera li a { display: inline-block; padding: 0.3rem 0; color: var(--tinta); text-decoration: none; }
-.cabecera li a:hover, .cabecera li a[aria-current] { box-shadow: inset 0 -2px var(--coral); }
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 0.4rem var(--margen); border-bottom: 6px solid var(--amarillo); }
+.logo { font: 400 2rem "Yeseva One", Georgia, serif; text-decoration: none; }
+.cabecera ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+.cabecera a { display: inline-block; padding: 0.55rem 0; text-decoration: none; }
+.cabecera li a { border-bottom: 3px solid transparent; }
+.cabecera li a:hover, .cabecera li a[aria-current] { border-color: var(--amarillo); }
+.ir-al-menu { display: none !important; }
 
 /* Portada */
-.portada {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  gap: 3rem;
-  align-items: center;
-  padding: 4.5rem 5vw;
-  color: var(--blanco);
-  background: var(--tinta);
-}
-.entrada { font-size: 1.2rem; }
-.boton { display: inline-block; margin-right: 1rem; padding: 0.75rem 1.4rem; font-weight: 700; color: var(--tinta); background: var(--coral); border-radius: 6px; text-decoration: none; }
-.boton:hover { background: #ff8468; }
-.enlace { display: inline-block; color: var(--blanco); }
+.portada { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; height: clamp(520px, calc(100svh - 4.4rem), 50vw); overflow: hidden; }
+.portada h1 { position: relative; z-index: 1; max-width: 10.5em; padding: clamp(1.5rem, 3vw, 3rem) var(--margen) 0; }
+.portada-panel { position: relative; z-index: 1; width: min(46%, 42rem); padding: 1.75rem 2.5rem 2rem var(--margen); color: var(--esmalte); background: var(--cobalto); }
+.portada-panel a:not(.boton) { color: var(--esmalte); }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.25rem; }
 
-/* Dibujo a escala: el ancho de cada modo es su % respecto a 3840 px */
-figure { margin: 0; }
-figcaption { margin-top: 0.75rem; font-size: 0.95rem; color: #c9cbe6; }
-.pantalla { position: relative; aspect-ratio: 16 / 9; background: #2a2c5e; border-radius: 6px; font-size: 0.85rem; line-height: 1.2; }
-.pantalla span { position: absolute; top: 0.6rem; right: 0.7rem; }
-.modo { position: absolute; left: 0; bottom: 0; aspect-ratio: 16 / 9; }
-.calidad { width: 66.7%; background: var(--azul); }
-.rendimiento { width: 50%; background: #7f88ff; color: var(--tinta); }
-.ultra { width: 33.3%; background: var(--coral); color: var(--tinta); }
+/* El mural son dos imágenes: debajo, todo a bloques; encima, la buena */
+.mural, .mural::after { position: absolute; inset: 0; background: url("../images/mural-bloques.webp") right center / cover; }
+.mural::after { content: ""; background-image: url("../images/mural.webp"); animation: reconstruir 1.8s steps(20) 0.3s backwards; }
+/* La imagen nítida aparece columna a columna, de derecha a izquierda */
+@keyframes reconstruir { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
 
-/* Secciones */
-.bloque { padding: 4rem 5vw; }
-.bloque + .bloque { padding-top: 0; }
-.columnas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-.columnas p { margin: 0; color: var(--gris); }
+/* Beneficios: pared azul con tres azulejos */
+.ventajas { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 4vw, 4rem); padding: var(--seccion) var(--margen); color: var(--esmalte); background: var(--cobalto); }
+.ventajas h2, .ventajas h3 { color: var(--esmalte); }
+.ventajas h2 { grid-column: 1 / -1; }
+.ventaja { display: grid; grid-template-columns: minmax(0, 18rem) 1fr; gap: 2rem; align-items: center; }
+.ventaja img { width: 100%; border-radius: 3px; }
+.ventaja p { margin-top: 0.6rem; }
+.grande { grid-row: span 2; grid-template-columns: 1fr; gap: 1.5rem; align-content: start; }
 
-.tabla { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-th, td { padding: 0.8rem 1rem 0.8rem 0; text-align: left; border-bottom: 1px solid var(--linea); }
+/* Modos: el ancho de cada dibujo es proporcional a su resolución */
+.modos { padding: var(--seccion) var(--margen); }
+.modos > p { margin-top: 1rem; }
+.modos ul { display: grid; grid-template-columns: 2560fr 2227fr 1920fr 1280fr; gap: 1.5rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
+.modo { display: grid; grid-template-rows: subgrid; grid-row: span 3; align-items: end; row-gap: 0.75rem; }
+.modo h3 { align-self: start; }
+.modo dl { align-self: start; margin: 0; font-variant-numeric: lining-nums tabular-nums; }
+.modo dd { margin: 0 0 0.6rem; font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
 
-/* Páginas personales: foto a la izquierda y texto a la derecha */
-.perfil { display: grid; grid-template-columns: 280px 1fr; gap: 3rem; align-items: center; }
-.perfil img { width: 100%; height: auto; border-radius: 6px; }
-.rol { font-size: 1.2rem; font-weight: 700; color: var(--azul); }
-.cv { display: grid; grid-template-columns: 160px 1fr; gap: 1.5rem 2rem; margin: 0; }
-.cv dt { font-weight: 700; }
+/* Llamada a la acción */
+.cierre { padding: var(--seccion) var(--margen); background: var(--amarillo); }
+.cierre h2 { color: var(--cobalto-hondo); }
+.cierre p { margin: 0.75rem 0 1.75rem; }
+.cierre .boton { color: var(--esmalte); background: var(--cobalto-hondo); }
+.cierre .boton:hover { background: var(--cobalto); }
+
+/* Páginas interiores: friso de azulejos arriba y contenido debajo */
+.bloque { padding: 0 var(--margen) var(--seccion); }
+.bloque:first-child::before { content: ""; display: block; height: 128px; margin: 0 calc(-1 * var(--margen)) clamp(2.5rem, 5vw, 4.5rem); background: url("../images/franja.webp") right center / auto 100%; }
+.bloque h1, .bloque h2 { margin-bottom: 1.25rem; }
+.bloque p + p { margin-top: 1rem; }
+
+/* Páginas personales */
+.perfil { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 0 clamp(2rem, 5vw, 5rem); align-items: center; }
+.perfil::before { grid-column: 1 / -1; }
+.perfil img { width: 100%; border: 10px solid var(--esmalte); outline: 4px solid var(--cobalto); border-radius: 3px; }
+.perfil h1 { margin-bottom: 0.5rem; }
+.rol { font-size: 1.45rem; font-weight: 700; color: var(--cobalto); }
+.cv { display: grid; grid-template-columns: 12rem 1fr; gap: 1.5rem 2rem; margin: 0; }
+.cv dt { font: 400 1.45rem "Yeseva One", Georgia, serif; color: var(--cobalto); }
 .cv dd { margin: 0; }
-.cv dd p { margin: 0 0 1rem; }
 
-/* Organigrama: las líneas se dibujan con ::before y ::after */
-.organigrama { margin-top: 3rem; text-align: center; }
-.puesto { display: block; position: relative; padding: 1.25rem 1rem; color: var(--tinta); background: var(--blanco); border: 1px solid var(--linea); border-radius: 6px; text-decoration: none; }
-.puesto:hover { border-color: var(--azul); }
+/* Organigrama: placas como las de las calles, unidas con líneas */
+.organigrama { max-width: 76rem; margin: 3rem auto 0; text-align: center; }
+.puesto { display: block; position: relative; padding: 1.4rem 1rem; background: var(--esmalte); border: 3px solid var(--cobalto); border-radius: 3px; text-decoration: none; }
+.puesto:hover { background: var(--celeste); }
 .puesto strong, .puesto span, .puesto small { display: block; }
-.puesto strong { font-size: 1.2rem; }
-.puesto span { font-weight: 700; color: var(--azul); }
-.puesto small { font-size: 0.95rem; color: var(--gris); }
-.direccion { max-width: 320px; margin: 0 auto; color: var(--blanco); background: var(--tinta); }
-.direccion span, .direccion small { color: #c9cbe6; }
+.puesto strong { font: 400 1.7rem/1.2 "Yeseva One", Georgia, serif; }
+.puesto small { font-size: 1.1rem; font-weight: 400; }
+.direccion { max-width: 24rem; margin: 0 auto; color: var(--esmalte); background: var(--cobalto); }
+.direccion:hover { background: var(--cobalto-hondo); }
 .areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; position: relative; margin-top: 4rem; }
-/* Línea vertical que baja desde la dirección */
-.areas::before { content: ""; position: absolute; top: -4rem; left: 50%; height: 2rem; border-left: 2px solid var(--tinta); }
-/* Línea horizontal que une las tres áreas (de centro a centro) */
-.areas::after { content: ""; position: absolute; top: -2rem; left: calc((100% - 4rem) / 6); right: calc((100% - 4rem) / 6); border-top: 2px solid var(--tinta); }
-/* Línea vertical que llega a cada área */
-.areas .puesto::before { content: ""; position: absolute; top: -2rem; left: 50%; height: 2rem; border-left: 2px solid var(--tinta); }
+.areas::before, .areas::after, .areas .puesto::before { content: ""; position: absolute; background: var(--cobalto); }
+.areas::before { top: -4rem; left: calc(50% - 1.5px); width: 3px; height: 2rem; }
+.areas::after { top: -2rem; left: calc((100% - 4rem) / 6); right: calc((100% - 4rem) / 6); height: 3px; }
+.areas .puesto::before { bottom: 100%; left: calc(50% - 1.5px); width: 3px; height: 2rem; }
 
-.pie { padding: 2rem 5vw; font-size: 0.95rem; color: var(--gris); border-top: 1px solid var(--linea); }
+/* Pie */
+.pie { padding: 3rem var(--margen); color: var(--esmalte); background: var(--cobalto-hondo); }
+.pie ul { display: flex; flex-wrap: wrap; gap: 0 2rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
+.pie a { display: inline-block; padding: 0.5rem 0; color: var(--esmalte); text-decoration: none; }
+.pie a:hover, .pie a[aria-current] { text-decoration: underline; text-decoration-color: var(--amarillo); text-decoration-thickness: 3px; }
 
-/* Pantallas pequeñas: todo en una columna */
+/* Pantallas medianas: el menú pasa al pie */
+@media (max-width: 1080px) {
+  .cabecera nav { display: none; }
+  .ir-al-menu { display: inline-block !important; }
+  .ventaja { grid-template-columns: minmax(0, 10rem) 1fr; gap: 1.5rem; }
+  .grande { grid-template-columns: 1fr; }
+}
+
+/* Móvil: todo en una columna */
 @media (max-width: 800px) {
-  .portada, .columnas, .perfil, .cv { grid-template-columns: 1fr; }
-  .portada { padding: 3rem 5vw; }
-  .pantalla { font-size: 0.7rem; }
-  .perfil img { max-width: 240px; }
-  .cv { gap: 0.4rem; }
-  .areas { grid-template-columns: 1fr; }
-  .areas::after { display: none; }
+  body { font-size: 1.15rem; }
+  .portada { display: block; height: auto; }
+  h1 { font-size: min(2.6rem, 11.4vw); }
+  .portada h1 { padding-bottom: 1.5rem; }
+  .mural { position: relative; aspect-ratio: 4 / 3; background-image: url("../images/mural-movil.webp"); }
+  .mural::after { content: none; }
+  .portada-panel { width: auto; padding: 1.75rem var(--margen) 2.25rem; }
+  .ventajas { grid-template-columns: 1fr; }
+  .ventaja { grid-template-columns: 7.5rem 1fr; gap: 1.25rem; }
+  .grande { grid-row: auto; grid-template-columns: 1fr; }
+  .grande img { max-width: 24rem; }
+  .modos ul { grid-template-columns: 1fr; gap: 2.5rem; }
+  .modo { display: block; }
+  .modo h3 { margin: 0.75rem 0 0.5rem; }
+  .modo dl { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 1rem; align-items: baseline; }
+  .modo dd { margin: 0; }
+  .calidad img { width: 66.7%; }
+  .equilibrado img { width: 58%; }
+  .rendimiento img { width: 50%; }
+  .ultra img { width: 33.3%; }
+  .bloque:first-child::before { height: 88px; }
+  .perfil { grid-template-columns: 1fr; gap: 2rem; }
+  .perfil::before { margin-bottom: 0.5rem !important; }
+  .perfil img { max-width: 16rem; }
+  .cv { grid-template-columns: 1fr; gap: 0.4rem; }
+  .cv dd { margin-bottom: 1.5rem; }
+  .areas { grid-template-columns: 1fr; gap: 1.25rem; }
   .areas::before { height: 4rem; }
-  .areas .puesto + .puesto::before { display: none; }
+  .areas::after, .areas .puesto::before { content: none; }
+  .pie ul { display: grid; grid-template-columns: 1fr 1fr; }
+}
+
+/* Si la persona prefiere menos movimiento, el mural aparece ya terminado */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mural::after { animation: none; }
 }
