@@ -27,13 +27,12 @@ Pintadas como azulejos: línea azul cobalto sobre blanco, con toques de amarillo
 
 > Ilustración de azulejo pintado a mano, línea azul cobalto sobre esmalte blanco, aguadas celestes y pequeños toques de amarillo y verde. [Qué aparece]. Centrado, sin fondo, sin marco y sin texto.
 
-## Animaciones
-La web se mueve despacio y dentro de la propia pintura. Nada cruza la pantalla ni rebota.
+## Partes que se pulsan
+Nada se mueve solo: la web responde a lo que hace el visitante.
 
-- **Murales:** `images/mural.mp4` y `images/mural-noche.mp4` son bucles de 12 segundos sin sonido. Si no se pueden reproducir, queda la imagen fija.
-- **Dibujos:** para que uno pase de bloques a nítido, se mete en `<div class="azulejo">` y se define su copia pequeña en `--mini` (ver `.llave` en el CSS).
-- **Dónde están:** los movimientos, en `css/style.css`; cuándo empiezan y se paran, en `js/animaciones.js`. Las páginas interiores no cargan ese archivo. Si hace falta, se añade `<script src="../js/animaciones.js" defer></script>` en el `<head>`.
-- Pocas y con motivo: solo fundidos lentos, de entre 2 y 3 segundos.
+- **Comparador (portada):** es un `<input type="range">` transparente. `js/comparador.js` pasa su valor al CSS en `--valor`.
+- **Esquema de modos:** son botones de opción (`radio`). Al elegir uno, el CSS cambia `--ancho` con `:has()`. No usa JavaScript.
+- **Placas (`.puesto`):** las del organigrama y el mapa. Dentro de `.areas` se unen con líneas; dentro de `.rama` van una debajo de otra. Sirven para pasos, socios o cualquier lista que lleve a otra página.
 
 ## Por hacer (Ian)
 - Ilustraciones para `startup.html`, `blog.html` y `socios.html`.

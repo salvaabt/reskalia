@@ -44,8 +44,8 @@ _Pendiente (CPO)._
 ### 3. Tecnologías utilizadas
 - **HTML:** estructura y contenido de las páginas.
 - **CSS:** diseño, en una hoja global compartida (`css/style.css`). La guía de estilo está en `docs/DISENO.md`.
-- **Canva y Python:** las ilustraciones se generaron con IA en Canva. Con scripts de Python se dividieron en azulejos, se pixelaron y se animaron: el movimiento del mural se consigue deformando poco a poco la propia pintura (banderas, nubes, alas).
-- **JavaScript:** `js/animaciones.js` pone en marcha los vídeos y los fundidos de la portada solo cuando se ven, y permite pausarlos. _Pendiente (CTO): calculadora y formulario._
+- **Canva y Python:** las ilustraciones se generaron con IA en Canva. Con un script de Python se dividieron en azulejos y se hizo la versión a bloques.
+- **JavaScript:** `js/comparador.js` mueve la barra de la portada, que compara el mural a bloques con el nítido. _Pendiente (CTO): calculadora y formulario._
 - **Git, GitHub y GitHub Pages:** control de versiones y publicación.
 
 ### 4. Selección de socios
@@ -67,7 +67,7 @@ _Pendiente (CMO)._
 ### 6. Problemas encontrados
 - **GitHub rechazó la primera subida (error GH007).** Los commits llevaban un correo que la cuenta tenía protegido. Se solucionó desactivando en los ajustes de GitHub el bloqueo de subidas que muestran el correo.
 - **El primer diseño parecía una plantilla** y no mostraba qué hace el producto. Se rehízo con un mural que pasa de bloques a nítido, como hace DLSS.
-- **La web resultaba muy estática.** La primera solución (azulejos que giraban y personajes que cruzaban la página) quedaba forzada. Se sustituyó por un mural que se mueve por sí mismo y por fundidos suaves, con botón de pausa y respetando la opción de reducir el movimiento.
+- **La web resultaba muy estática.** Se probaron dos versiones con animaciones (azulejos que giraban y un mural en movimiento), pero quedaban forzadas. Al final se optó por partes que controla el visitante y que explican el producto: el comparador, el esquema de modos a escala y el mapa de la web.
 - _Pendiente: añadir los problemas de cada integrante._
 
 ### 7. Conclusiones
