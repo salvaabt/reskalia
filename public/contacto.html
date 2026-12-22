@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,6 +7,7 @@
   <title>Contacto | Reskalia</title>
   <meta name="description" content="Contacto de Reskalia.">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/contacto.js" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -24,14 +26,48 @@
         <li><a href="contacto.html" aria-current="page">Contacto</a></li>
       </ul>
     </nav>
-    <!-- En el móvil, este enlace baja al menú del pie -->
     <a class="ir-al-menu" href="#menu">Menú</a>
   </header>
 
   <main id="contenido">
     <section class="bloque">
       <h1>Contacto</h1>
-      <p>Página en construcción.</p>
+      <p>¿Tienes alguna pregunta? Rellena el siguiente formulario.</p>
+
+      <form id="formulario-contacto" novalidate>
+        <div class="campo-formulario">
+          <label for="nombre">Nombre:</label>
+          <input type="text" id="nombre" name="nombre">
+          <span id="error-nombre" class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="correo">Correo electrónico:</label>
+          <input type="text" id="correo" name="correo">
+          <span id="error-correo" class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="motivo">Motivo:</label>
+          <select id="motivo" name="motivo">
+            <option value="">Selecciona un motivo</option>
+            <option value="informacion">Información</option>
+            <option value="consulta">Consulta</option>
+            <option value="demo">Demo</option>
+          </select>
+          <span id="error-motivo" class="error" aria-live="polite"></span>
+        </div>
+
+        <div class="campo-formulario">
+          <label for="mensaje">Mensaje:</label>
+          <textarea id="mensaje" name="mensaje" rows="5"></textarea>
+          <span id="error-mensaje" class="error" aria-live="polite"></span>
+        </div>
+
+        <button type="submit">Enviar</button>
+
+        <p id="resultado-formulario" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
 
