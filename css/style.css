@@ -173,6 +173,14 @@ img { display: block; max-width: 100%; height: auto; }
 .areas::after { top: -2rem; left: calc((100% - 4rem) / 6); right: calc((100% - 4rem) / 6); height: 3px; }
 .areas .puesto::before { bottom: 100%; left: calc(50% - 1.5px); width: 3px; height: 2rem; }
 
+/* Al final de cada perfil: los cuatro miembros, con el actual en azul */
+.miembros { padding: 2.5rem var(--margen) 3rem; text-align: center; background: var(--celeste); }
+.miembros div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 1.5rem; }
+.miembros .puesto { padding: 1rem 0.75rem; transition: color 0.2s, background 0.2s; }
+.miembros .puesto strong { font-size: 1.45rem; }
+.miembros .puesto span { font-weight: 400; }
+.miembros .puesto:hover, .miembros [aria-current] { color: var(--esmalte); background: var(--cobalto); }
+
 /* Mapa de la web: placas del organigrama, una debajo de otra y unidas */
 .mapa { padding: var(--seccion) var(--margen); background: var(--celeste); }
 .rama { display: grid; align-content: start; gap: 1.25rem; }
@@ -225,6 +233,8 @@ img { display: block; max-width: 100%; height: auto; }
   .perfil img { max-width: 16rem; }
   .cv { grid-template-columns: 1fr; gap: 0.4rem; }
   .cv dd { margin-bottom: 1.5rem; }
+  .miembros div { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .miembros .puesto strong { font-size: 1.25rem; }
   .areas { grid-template-columns: 1fr; gap: 1.25rem; }
   .areas::before { height: 4rem; }
   .areas::after, .areas .puesto::before { content: none; }
