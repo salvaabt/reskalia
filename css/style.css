@@ -81,11 +81,22 @@ figcaption { margin-top: 0.75rem; font-size: 0.95rem; color: #c9cbe6; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding: 0.8rem 1rem 0.8rem 0; text-align: left; border-bottom: 1px solid var(--linea); }
 
+/* Páginas personales: foto a la izquierda y texto a la derecha */
+.perfil { display: grid; grid-template-columns: 280px 1fr; gap: 3rem; align-items: center; }
+.perfil img { width: 100%; height: auto; border-radius: 6px; }
+.rol { font-size: 1.2rem; font-weight: 700; color: var(--azul); }
+.cv { display: grid; grid-template-columns: 160px 1fr; gap: 1.5rem 2rem; margin: 0; }
+.cv dt { font-weight: 700; }
+.cv dd { margin: 0; }
+.cv dd p { margin: 0 0 1rem; }
+
 .pie { padding: 2rem 5vw; font-size: 0.95rem; color: var(--gris); border-top: 1px solid var(--linea); }
 
 /* Pantallas pequeñas: todo en una columna */
 @media (max-width: 800px) {
-  .portada, .columnas { grid-template-columns: 1fr; }
+  .portada, .columnas, .perfil, .cv { grid-template-columns: 1fr; }
   .portada { padding: 3rem 5vw; }
   .pantalla { font-size: 0.7rem; }
+  .perfil img { max-width: 240px; }
+  .cv { gap: 0.4rem; }
 }
