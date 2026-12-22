@@ -71,4 +71,7 @@ _Pendiente (CMO)._
 - _Pendiente: añadir los problemas de cada integrante._
 
 ### 7. Conclusiones
-_Pendiente (todos)._
+- **Salvador Abt:** he aprendido a organizar y repartir el trabajo de un grupo: quién hace cada página, en qué orden y para qué día. Lo más difícil fue entender Git y sus errores, como el GH007, que bloqueó la primera subida por la privacidad del correo. La próxima vez haría un boceto antes de programar, porque el diseño cambió varias veces y un dibujo previo habría ahorrado parte de ese trabajo.
+- **Pablo Cabezas:** _pendiente._
+- **Pablo Oliveri:** _pendiente._
+- **Ian San Frutos:** _pendiente._
