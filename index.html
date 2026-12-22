@@ -8,7 +8,7 @@
   <link rel="preload" as="image" href="images/mural-bloques.webp">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js");</script>
-  <script src="js/animaciones.js" defer></script>
+  <script src="js/comparador.js" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -32,97 +32,117 @@
   </header>
 
   <main id="contenido">
-    <!-- 1. Portada: el mural pasa de bloques a nítido, como hace DLSS. Es un vídeo corto en bucle -->
+    <!-- 1. Portada: comparador. La barra separa el mural a bloques del mural nítido (js/comparador.js) -->
     <section class="portada">
       <h1>Tu juego, a la configuración perfecta</h1>
-      <div class="mural" role="img" aria-label="Mural de azulejos con un castillo y un dragón: a la izquierda se ve a bloques y a la derecha, nítido.">
-        <video src="images/mural.mp4" poster="images/mural.webp" width="1920" height="960" muted loop playsinline preload="none"></video>
+      <div class="mural comparador">
+        <img src="images/mural.webp" alt="Mural de azulejos con un castillo y un dragón" width="1920" height="960">
+        <span class="etiqueta">Lo que ves con DLSS</span>
+        <div class="a-bloques">
+          <img src="images/mural-bloques.webp" alt="" width="1920" height="960">
+          <span class="etiqueta">Lo que dibuja tu tarjeta</span>
+        </div>
+        <div class="barra"></div>
+        <input type="range" min="0" max="100" step="0.1" value="52" aria-label="Comparar el mural a bloques y nítido">
       </div>
       <div class="portada-panel">
         <p>Dinos qué tarjeta gráfica tienes y a qué juegas. Reskalia te dice qué ajustes de DLSS activar y por qué.</p>
         <p class="acciones"><a class="boton" href="public/calculadora.html">Probar la calculadora</a> <a href="public/producto.html">Ver el producto</a></p>
       </div>
-      <button class="pausa" type="button" hidden>Pausar animación</button>
     </section>
 
     <!-- 2. Beneficios -->
     <section class="ventajas">
       <h2>Menos menús, más juego</h2>
       <article class="ventaja grande">
-        <div class="azulejo llave"><img src="images/azulejo-llave.webp" alt="Un dragón con una llave dorada" width="720" height="720" loading="lazy"></div>
+        <div class="azulejo"><img src="images/azulejo-llave.webp" alt="Un dragón con una llave dorada" width="720" height="720" loading="lazy"></div>
         <div>
-          <h3>Sabes qué puedes activar</h3>
+          <h3><a href="public/calculadora.html">Sabes qué puedes activar</a></h3>
           <p>No todas las tarjetas admiten lo mismo. Frame Generation, por ejemplo, necesita una GeForce RTX 40 o 50.</p>
         </div>
       </article>
       <article class="ventaja">
-        <div class="azulejo balanza"><img src="images/azulejo-balanza.webp" alt="Una balanza con un castillo a un lado y una liebre al otro" width="720" height="720" loading="lazy"></div>
+        <div class="azulejo"><img src="images/azulejo-balanza.webp" alt="Una balanza con un castillo a un lado y una liebre al otro" width="720" height="720" loading="lazy"></div>
         <div>
-          <h3>Eliges entre nitidez y fluidez</h3>
+          <h3><a href="#modos">Eliges entre nitidez y fluidez</a></h3>
           <p>Te explicamos qué ganas y qué pierdes en cada modo, sin tecnicismos.</p>
         </div>
       </article>
       <article class="ventaja">
-        <div class="azulejo caracol"><img src="images/azulejo-caracol.webp" alt="Un caracol que carga con un castillo" width="720" height="720" loading="lazy"></div>
+        <div class="azulejo"><img src="images/azulejo-caracol.webp" alt="Un caracol que carga con un castillo" width="720" height="720" loading="lazy"></div>
         <div>
-          <h3>Evitas ajustes que empeoran</h3>
+          <h3><a href="public/producto.html">Evitas ajustes que empeoran</a></h3>
           <p>Con pocos FPS de base, generar fotogramas añade retardo. Te avisamos antes de activarlo.</p>
         </div>
       </article>
     </section>
 
-    <!-- 3. Modos de reescalado (datos de la Práctica 1). Los dibujos están a escala entre sí -->
-    <section class="modos">
+    <!-- 3. Modos de reescalado (datos de la Práctica 1). Al elegir uno, el dibujo cambia de tamaño a escala. Solo CSS -->
+    <section class="modos" id="modos">
       <h2>Cuánto trabaja tu tarjeta en 4K</h2>
-      <p>Lo que dibuja tu tarjeta en cada modo, a escala. La IA reconstruye el resto hasta llegar a 4K (3840&nbsp;×&nbsp;2160).</p>
-      <ul>
-        <li class="modo calidad">
-          <div class="azulejo escena"><img src="images/escena.webp" alt="" width="960" height="540" loading="lazy"></div>
-          <h3>Calidad</h3>
-          <dl>
-            <dt>Resolución interna</dt><dd>2560 × 1440</dd>
-            <dt>Píxeles que dibuja</dt><dd>44,4 %</dd>
-          </dl>
-        </li>
-        <li class="modo equilibrado">
-          <div class="azulejo escena"><img src="images/escena.webp" alt="" width="960" height="540" loading="lazy"></div>
-          <h3>Equilibrado</h3>
-          <dl>
-            <dt>Resolución interna</dt><dd>2227 × 1253</dd>
-            <dt>Píxeles que dibuja</dt><dd>33,6 %</dd>
-          </dl>
-        </li>
-        <li class="modo rendimiento">
-          <div class="azulejo escena"><img src="images/escena.webp" alt="" width="960" height="540" loading="lazy"></div>
-          <h3>Rendimiento</h3>
-          <dl>
-            <dt>Resolución interna</dt><dd>1920 × 1080</dd>
-            <dt>Píxeles que dibuja</dt><dd>25 %</dd>
-          </dl>
-        </li>
-        <li class="modo ultra">
-          <div class="azulejo escena"><img src="images/escena.webp" alt="" width="960" height="540" loading="lazy"></div>
-          <h3>Ultra rendimiento</h3>
-          <dl>
-            <dt>Resolución interna</dt><dd>1280 × 720</dd>
-            <dt>Píxeles que dibuja</dt><dd>11,1 %</dd>
-          </dl>
-        </li>
-      </ul>
+      <p>Elige un modo y verás, a escala, lo que dibuja tu tarjeta. La IA reconstruye el resto hasta llegar a 4K.</p>
+      <div class="esquema">
+        <div class="pantalla">
+          <span>Pantalla 4K: 3840&nbsp;×&nbsp;2160</span>
+          <img src="images/escena.webp" alt="" width="960" height="540" loading="lazy">
+        </div>
+        <fieldset>
+          <legend>Resolución interna y píxeles que dibuja</legend>
+          <label class="puesto calidad">
+            <input type="radio" name="modo" value="calidad" checked>
+            <strong>Calidad</strong> <span>2560 × 1440</span> <b>44,4 %</b>
+          </label>
+          <label class="puesto equilibrado">
+            <input type="radio" name="modo" value="equilibrado">
+            <strong>Equilibrado</strong> <span>2227 × 1253</span> <b>33,6 %</b>
+          </label>
+          <label class="puesto rendimiento">
+            <input type="radio" name="modo" value="rendimiento">
+            <strong>Rendimiento</strong> <span>1920 × 1080</span> <b>25 %</b>
+          </label>
+          <label class="puesto ultra">
+            <input type="radio" name="modo" value="ultra">
+            <strong>Ultra rendimiento</strong> <span>1280 × 720</span> <b>11,1 %</b>
+          </label>
+        </fieldset>
+      </div>
     </section>
 
-    <!-- 4. Llamada a la acción: el mismo mural, que se hace de noche al llegar -->
+    <!-- 4. Mapa de la web, con las mismas placas que el organigrama de Equipo -->
+    <section class="mapa">
+      <h2>¿Por dónde empiezas?</h2>
+      <nav class="organigrama" aria-label="Mapa de la web">
+        <strong class="puesto direccion">Quiero…</strong>
+        <div class="areas">
+          <div class="rama">
+            <strong class="puesto">Ajustar mi juego</strong>
+            <a class="puesto" href="public/calculadora.html">Calculadora</a>
+            <a class="puesto" href="public/producto.html">Producto</a>
+          </div>
+          <div class="rama">
+            <strong class="puesto">Conocer Reskalia</strong>
+            <a class="puesto" href="public/startup.html">Startup</a>
+            <a class="puesto" href="public/equipo.html">Equipo</a>
+            <a class="puesto" href="public/blog.html">Blog</a>
+          </div>
+          <div class="rama">
+            <strong class="puesto">Hablar con vosotros</strong>
+            <a class="puesto" href="public/contacto.html">Contacto</a>
+            <a class="puesto" href="public/socios.html">Socios</a>
+            <a class="puesto" href="public/faq-legal.html">Ayuda y legal</a>
+          </div>
+        </div>
+      </nav>
+    </section>
+
+    <!-- 5. Llamada a la acción: el mismo mural, de noche -->
     <section class="cierre">
-      <div class="mural noche" role="img" aria-label="El mismo castillo de noche, con el dragón dormido.">
-        <img src="images/mural.webp" alt="" width="1920" height="960" loading="lazy">
-        <video src="images/mural-noche.mp4" poster="images/mural-noche.webp" width="1920" height="960" muted loop playsinline preload="none"></video>
-      </div>
+      <div class="mural"><img src="images/mural-noche.webp" alt="El mismo castillo de noche, con el dragón dormido" width="1920" height="960" loading="lazy"></div>
       <div class="cierre-panel">
         <h2>¿Quieres verlo funcionando?</h2>
         <p>Pídenos una demostración y te lo enseñamos con tu propio equipo.</p>
         <a class="boton" href="public/contacto.html">Pedir una demo</a>
       </div>
-      <button class="pausa" type="button" hidden>Pausar animación</button>
     </section>
   </main>
 

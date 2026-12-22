@@ -42,8 +42,9 @@ a:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; box-sh
 main { flex: 1; }
 img { display: block; max-width: 100%; height: auto; }
 
-.boton { display: inline-block; padding: 0.75rem 1.5rem; color: var(--cobalto-hondo); background: var(--amarillo); border-radius: 3px; text-decoration: none; }
+.boton { display: inline-block; padding: 0.75rem 1.5rem; color: var(--cobalto-hondo); background: var(--amarillo); border-radius: 3px; text-decoration: none; transition: background 0.2s, translate 0.2s; }
 .boton:hover { background: #ffd062; }
+.boton:active { translate: 0 2px; }
 
 /* Solo se ve al llegar con el teclado */
 .saltar { position: absolute; left: var(--margen); top: -5rem; z-index: 2; padding: 0.75rem 1rem; background: var(--amarillo); }
@@ -54,8 +55,9 @@ img { display: block; max-width: 100%; height: auto; }
 .logo { font: 400 2rem "Yeseva One", Georgia, serif; text-decoration: none; }
 .cabecera ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
 .cabecera a { display: inline-block; padding: 0.55rem 0; text-decoration: none; }
-.cabecera li a { border-bottom: 3px solid transparent; }
-.cabecera li a:hover, .cabecera li a[aria-current] { border-color: var(--amarillo); }
+/* La línea amarilla crece de izquierda a derecha */
+.cabecera li a { background: linear-gradient(var(--amarillo), var(--amarillo)) 0 100% / 0 3px no-repeat; transition: background-size 0.25s ease-out; }
+.cabecera li a:hover, .cabecera li a[aria-current] { background-size: 100% 3px; }
 .ir-al-menu { display: none !important; }
 
 /* Portada */
@@ -65,32 +67,32 @@ img { display: block; max-width: 100%; height: auto; }
 .portada-panel a:not(.boton) { color: var(--esmalte); }
 .acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.25rem; }
 
-/* Mural: un vídeo en bucle que llena la sección */
+/* Mural: una imagen que llena la sección */
 .mural { position: absolute; inset: 0; overflow: hidden; background: var(--celeste); }
-.mural video, .mural img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+.mural img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
 
-/* Encima, la versión a bloques. Una máscara con degradado se desliza y la va retirando */
-.portada .mural::after { content: ""; position: absolute; inset: 0; background: url("../images/mural-bloques.webp") right center / cover; mask: linear-gradient(to right, #000 40%, transparent 54%) 61% 0 / 250% 100% no-repeat; animation: enfocar 3.4s cubic-bezier(0.45, 0, 0.15, 1) 0.4s backwards; }
-@keyframes enfocar { from { mask-position: 0 0; } }
+/* Comparador: --valor va de 0 a 1 y lo cambia js/comparador.js al mover la barra.
+   --inicio es hasta dónde llega por la izquierda, para no pisar el título.
+   --corte es la distancia de la barra al borde izquierdo (2rem es la mitad del botón) */
+@property --valor { syntax: "<number>"; inherits: true; initial-value: 0.52; }
+.comparador { --valor: 0.52; --inicio: 46%; --corte: calc(var(--inicio) + 2rem + var(--valor) * (100% - var(--inicio) - 4rem)); transition: --valor 0.15s ease-out; }
+.a-bloques { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--corte)) 0 0); }
+.etiqueta { position: absolute; right: 1rem; bottom: 1rem; padding: 0.3rem 0.8rem; font-size: 1.05rem; font-weight: 700; color: var(--esmalte); background: var(--cobalto-hondo); }
+.a-bloques .etiqueta { right: auto; left: calc(var(--inicio) + 1rem); }
+.barra { position: absolute; top: 0; bottom: 0; left: var(--corte); width: 4px; margin-left: -2px; background: var(--amarillo); }
+.barra::after { content: ""; position: absolute; top: 62%; left: 50%; width: 4rem; height: 4rem; translate: -50% -50%; border: 4px solid var(--esmalte); border-radius: 50%; background: var(--amarillo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230d2c66' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 7l-5 5 5 5M16 7l5 5-5 5'/%3E%3C/svg%3E") center / 58% no-repeat; transition: scale 0.2s ease-out; }
+/* El control real es un <input type="range"> transparente: funciona con ratón, dedo y teclado */
+.comparador input { appearance: none; position: absolute; top: 0; left: var(--inicio); width: calc(100% - var(--inicio)); height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.comparador input::-webkit-slider-thumb { appearance: none; width: 4rem; height: 100vh; }
+.comparador input::-moz-range-thumb { width: 4rem; height: 100vh; border: 0; }
+.comparador:hover .barra::after { scale: 1.08; }
+.comparador:has(input:active) .barra::after { scale: 0.94; }
+.comparador:has(input:focus-visible) .barra::after { outline: 4px solid var(--cobalto); outline-offset: 2px; }
 
-/* Al llegar al final se hace de noche: el vídeo aparece poco a poco sobre la imagen de día */
-.js .noche video { opacity: 0; transition: opacity 3s ease-in-out; }
-.js .noche.vista video { opacity: 1; }
-
-.pausa { position: absolute; right: 1rem; bottom: 1rem; z-index: 1; padding: 0.5rem 0.9rem; font: 700 1rem "Alegreya Sans", sans-serif; color: var(--cobalto); background: var(--esmalte); border: 2px solid var(--cobalto); border-radius: 3px; cursor: pointer; }
-.pausa:hover { background: var(--celeste); }
-.pausa:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; }
-
-/* Dibujos: una copia a bloques los tapa y se desvanece al llegar a ellos */
-.azulejo { position: relative; overflow: hidden; border-radius: 3px; }
-.azulejo img { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-.azulejo:hover img { transform: scale(1.05); }
-.azulejo::after { content: ""; position: absolute; inset: 0; background: var(--mini) 0 0 / 100% 100%; image-rendering: pixelated; opacity: 0; transition: opacity 1.8s ease-in-out 0.2s; }
-.a-bloques::after { opacity: 1; }
-.llave { --mini: url("../images/mini-llave.webp"); }
-.balanza { --mini: url("../images/mini-balanza.webp"); }
-.caracol { --mini: url("../images/mini-caracol.webp"); }
-.escena { --mini: url("../images/mini-escena.webp"); border-radius: 0; }
+/* Dibujos: se acercan un poco al pasar el ratón */
+.azulejo { overflow: hidden; border-radius: 3px; }
+.azulejo img { transition: scale 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.ventaja:hover .azulejo img { scale: 1.04; }
 
 /* Beneficios: pared azul con tres azulejos */
 .ventajas { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 4vw, 4rem); padding: var(--seccion) var(--margen); color: var(--esmalte); background: var(--cobalto); }
@@ -101,14 +103,32 @@ img { display: block; max-width: 100%; height: auto; }
 .ventaja p { margin-top: 0.6rem; }
 .grande { grid-row: span 2; grid-template-columns: 1fr; gap: 1.5rem; align-content: start; }
 
-/* Modos: el ancho de cada dibujo es proporcional a su resolución */
-.modos { padding: var(--seccion) var(--margen); }
+/* Los beneficios se pulsan enteros: el enlace del título ocupa toda la ficha */
+.ventaja { position: relative; }
+.ventaja a { color: inherit; font-weight: 400; text-decoration-color: transparent; text-decoration-thickness: 3px; transition: text-decoration-color 0.2s; }
+.ventaja a::after { content: ""; position: absolute; inset: 0; }
+.ventaja:hover a { text-decoration-color: var(--amarillo); }
+
+/* Modos: el marco es la pantalla 4K y el dibujo mide lo que dibuja la tarjeta */
+.modos { --ancho: 66.67%; padding: var(--seccion) var(--margen); }
+.modos:has([value="equilibrado"]:checked) { --ancho: 58%; }
+.modos:has([value="rendimiento"]:checked) { --ancho: 50%; }
+.modos:has([value="ultra"]:checked) { --ancho: 33.33%; }
 .modos > p { margin-top: 1rem; }
-.modos ul { display: grid; grid-template-columns: 2560fr 2227fr 1920fr 1280fr; gap: 1.5rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
-.modo { display: grid; grid-template-rows: subgrid; grid-row: span 3; align-items: end; row-gap: 0.75rem; }
-.modo h3 { align-self: start; }
-.modo dl { align-self: start; margin: 0; font-variant-numeric: lining-nums tabular-nums; }
-.modo dd { margin: 0 0 0.6rem; font-size: 1.4rem; font-weight: 700; line-height: 1.2; }
+.esquema { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: stretch; margin-top: 2.5rem; }
+.pantalla { position: relative; align-self: start; aspect-ratio: 16 / 9; margin: 6px; outline: 6px solid var(--cobalto); border-radius: 3px; background: var(--celeste) repeating-linear-gradient(to right, transparent 0 calc(100% / 16 - 2px), var(--esmalte) 0 calc(100% / 16)); }
+.pantalla::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 calc(100% / 9 - 2px), var(--esmalte) 0 calc(100% / 9)); }
+.pantalla span { position: absolute; top: 0; right: 0; padding: 0.3rem 0.8rem; font-size: 1.05rem; font-weight: 700; color: var(--esmalte); background: var(--cobalto); }
+.pantalla img { position: absolute; left: 0; bottom: 0; width: var(--ancho); aspect-ratio: 16 / 9; outline: 4px solid var(--amarillo); outline-offset: -4px; transition: width 0.6s cubic-bezier(0.3, 0, 0.1, 1); }
+.modos fieldset { display: grid; gap: 0.75rem; margin: 0; padding: 0; border: 0; }
+.modos legend { margin-bottom: 0.75rem; padding: 0; }
+.modos .puesto { display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: center; column-gap: 1rem; padding: 0.6rem 1.25rem; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.modos .puesto strong { font-size: 1.45rem; }
+.modos .puesto span { grid-row: 2; }
+.modos .puesto b { grid-row: 1 / 3; grid-column: 2; font-size: 1.7rem; }
+.modos .puesto input { position: absolute; opacity: 0; }
+.modos .puesto:has(:checked) { color: var(--esmalte); background: var(--cobalto); }
+.modos .puesto:has(:focus-visible) { outline: 3px solid var(--amarillo); outline-offset: 2px; }
 
 /* Llamada a la acción */
 .cierre { --alto: clamp(520px, 80svh, 50vw); position: relative; display: flex; align-items: flex-end; height: var(--alto); }
@@ -153,6 +173,16 @@ img { display: block; max-width: 100%; height: auto; }
 .areas::after { top: -2rem; left: calc((100% - 4rem) / 6); right: calc((100% - 4rem) / 6); height: 3px; }
 .areas .puesto::before { bottom: 100%; left: calc(50% - 1.5px); width: 3px; height: 2rem; }
 
+/* Mapa de la web: placas del organigrama, una debajo de otra y unidas */
+.mapa { padding: var(--seccion) var(--margen); background: var(--celeste); }
+.rama { display: grid; align-content: start; gap: 1.25rem; }
+.mapa strong.puesto { font: 400 1.7rem/1.2 "Yeseva One", Georgia, serif; }
+.mapa strong.puesto:not(.direccion) { color: var(--cobalto); background: var(--esmalte); }
+.mapa .direccion:hover { background: var(--cobalto); }
+.mapa a.puesto { padding: 0.8rem 1rem; transition: color 0.2s, background 0.2s; }
+.mapa a.puesto:hover { color: var(--esmalte); background: var(--cobalto); }
+.mapa .rama a.puesto::before { content: ""; height: 1.25rem; bottom: calc(100% + 3px); left: calc(50% - 1.5px); }
+
 /* Pie */
 .pie { padding: 3rem var(--margen); color: var(--esmalte); background: var(--cobalto-hondo); }
 .pie ul { display: flex; flex-wrap: wrap; gap: 0 2rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
@@ -174,28 +204,21 @@ img { display: block; max-width: 100%; height: auto; }
   h1 { font-size: min(2.6rem, 11.4vw); }
   .portada h1 { padding-bottom: 1.5rem; }
   .mural { position: relative; aspect-ratio: 4 / 3; }
+  .comparador { --inicio: 0%; }
+  .etiqueta { right: 0.5rem; bottom: 0.5rem; padding: 0.15rem 0.5rem; font-size: 0.95rem; }
+  .a-bloques .etiqueta { left: 0.5rem; }
+  .barra::after { top: 50%; width: 3.25rem; height: 3.25rem; }
   .portada { background: var(--cobalto); }
   .portada h1 { background: var(--esmalte); }
-  .portada-panel { padding-bottom: 1.25rem; }
-  .pausa { position: static; margin: 0 var(--margen) 1.75rem; color: var(--esmalte); background: none; border-color: var(--esmalte); }
-  .pausa:hover { color: var(--cobalto); }
-  .cierre { display: block; height: auto; background: var(--amarillo); }
-  .cierre .pausa { color: var(--cobalto-hondo); border-color: var(--cobalto-hondo); }
+  .cierre { display: block; height: auto; }
   .cierre-panel { width: auto; padding: 2.25rem var(--margen) 2.75rem; }
   .portada-panel { width: auto; padding: 1.75rem var(--margen) 2.25rem; }
   .ventajas { grid-template-columns: 1fr; }
   .ventaja { grid-template-columns: 7.5rem 1fr; gap: 1.25rem; }
   .grande { grid-row: auto; grid-template-columns: 1fr; }
   .grande img { max-width: 24rem; }
-  .modos ul { grid-template-columns: 1fr; gap: 2.5rem; }
-  .modo { display: block; }
-  .modo h3 { margin: 0.75rem 0 0.5rem; }
-  .modo dl { display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 1rem; align-items: baseline; }
-  .modo dd { margin: 0; }
-  .calidad .azulejo { width: 66.7%; }
-  .equilibrado .azulejo { width: 58%; }
-  .rendimiento .azulejo { width: 50%; }
-  .ultra .azulejo { width: 33.3%; }
+  .esquema { grid-template-columns: 1fr; }
+  .pantalla span { font-size: 0.9rem; padding: 0.15rem 0.5rem; }
   .bloque:first-child::before { height: 88px; }
   .perfil { grid-template-columns: 1fr; gap: 2rem; }
   .perfil::before { margin-bottom: 0.5rem !important; }
@@ -205,13 +228,18 @@ img { display: block; max-width: 100%; height: auto; }
   .areas { grid-template-columns: 1fr; gap: 1.25rem; }
   .areas::before { height: 4rem; }
   .areas::after, .areas .puesto::before { content: none; }
+  .mapa .areas { gap: 2rem; margin-top: 2rem; }
+  .mapa .areas::before { top: -2rem; height: 2rem; }
+  .rama { gap: 0.6rem; }
+  .mapa strong.puesto { padding: 0.8rem 1rem; font-size: 1.45rem; }
+  .mapa a.puesto { padding: 0.55rem 1rem; }
+  .mapa .rama a.puesto::before { height: 0.6rem; }
   .pie ul { display: grid; grid-template-columns: 1fr 1fr; }
 }
 
 /* Si la persona prefiere menos movimiento, todo aparece ya colocado */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .azulejo img, .azulejo::after, .js .noche video { transition: none; }
-  .portada .mural::after { animation: none; }
+  .comparador, .barra::after, .azulejo img, .pantalla img, .boton, .cabecera li a { transition: none; }
   @view-transition { navigation: none; }
 }
