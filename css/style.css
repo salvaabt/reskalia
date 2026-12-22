@@ -90,6 +90,24 @@ th, td { padding: 0.8rem 1rem 0.8rem 0; text-align: left; border-bottom: 1px sol
 .cv dd { margin: 0; }
 .cv dd p { margin: 0 0 1rem; }
 
+/* Organigrama: las líneas se dibujan con ::before y ::after */
+.organigrama { margin-top: 3rem; text-align: center; }
+.puesto { display: block; position: relative; padding: 1.25rem 1rem; color: var(--tinta); background: var(--blanco); border: 1px solid var(--linea); border-radius: 6px; text-decoration: none; }
+.puesto:hover { border-color: var(--azul); }
+.puesto strong, .puesto span, .puesto small { display: block; }
+.puesto strong { font-size: 1.2rem; }
+.puesto span { font-weight: 700; color: var(--azul); }
+.puesto small { font-size: 0.95rem; color: var(--gris); }
+.direccion { max-width: 320px; margin: 0 auto; color: var(--blanco); background: var(--tinta); }
+.direccion span, .direccion small { color: #c9cbe6; }
+.areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; position: relative; margin-top: 4rem; }
+/* Línea vertical que baja desde la dirección */
+.areas::before { content: ""; position: absolute; top: -4rem; left: 50%; height: 2rem; border-left: 2px solid var(--tinta); }
+/* Línea horizontal que une las tres áreas (de centro a centro) */
+.areas::after { content: ""; position: absolute; top: -2rem; left: calc((100% - 4rem) / 6); right: calc((100% - 4rem) / 6); border-top: 2px solid var(--tinta); }
+/* Línea vertical que llega a cada área */
+.areas .puesto::before { content: ""; position: absolute; top: -2rem; left: 50%; height: 2rem; border-left: 2px solid var(--tinta); }
+
 .pie { padding: 2rem 5vw; font-size: 0.95rem; color: var(--gris); border-top: 1px solid var(--linea); }
 
 /* Pantallas pequeñas: todo en una columna */
@@ -99,4 +117,8 @@ th, td { padding: 0.8rem 1rem 0.8rem 0; text-align: left; border-bottom: 1px sol
   .pantalla { font-size: 0.7rem; }
   .perfil img { max-width: 240px; }
   .cv { gap: 0.4rem; }
+  .areas { grid-template-columns: 1fr; }
+  .areas::after { display: none; }
+  .areas::before { height: 4rem; }
+  .areas .puesto + .puesto::before { display: none; }
 }
