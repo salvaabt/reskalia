@@ -28,11 +28,12 @@ Pintadas como azulejos: línea azul cobalto sobre blanco, con toques de amarillo
 > Ilustración de azulejo pintado a mano, línea azul cobalto sobre esmalte blanco, aguadas celestes y pequeños toques de amarillo y verde. [Qué aparece]. Centrado, sin fondo, sin marco y sin texto.
 
 ## Animaciones
-Están en `js/animaciones.js`, comentadas por bloques. Todas usan la misma idea: pasar de bloques a nítido.
+La web se mueve despacio y dentro de la propia pintura. Nada cruza la pantalla ni rebota.
 
-- Para que una imagen se reconstruya al llegar a ella, se mete en `<div class="azulejo">` y se define su copia pequeña en `--mini` (ver `.llave` en el CSS).
-- Las páginas interiores no cargan este archivo. Si hace falta, se añade `<script src="../js/animaciones.js" defer></script>` en el `<head>`.
-- Pocas y con motivo: si no ayuda a entender algo, mejor sin animación.
+- **Murales:** `images/mural.mp4` y `images/mural-noche.mp4` son bucles de 12 segundos sin sonido. Si no se pueden reproducir, queda la imagen fija.
+- **Dibujos:** para que uno pase de bloques a nítido, se mete en `<div class="azulejo">` y se define su copia pequeña en `--mini` (ver `.llave` en el CSS).
+- **Dónde están:** los movimientos, en `css/style.css`; cuándo empiezan y se paran, en `js/animaciones.js`. Las páginas interiores no cargan ese archivo. Si hace falta, se añade `<script src="../js/animaciones.js" defer></script>` en el `<head>`.
+- Pocas y con motivo: solo fundidos lentos, de entre 2 y 3 segundos.
 
 ## Por hacer (Ian)
 - Ilustraciones para `startup.html`, `blog.html` y `socios.html`.
