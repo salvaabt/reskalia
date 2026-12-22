@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reskalia | Tu juego, a la configuración perfecta</title>
   <meta name="description" content="Reskalia te recomienda la configuración gráfica ideal según tu tarjeta y tu juego.">
-  <link rel="preload" as="image" href="images/mural-bloques.webp" media="(min-width: 801px)">
-  <link rel="preload" as="image" href="images/mural-movil-bloques.webp" media="(max-width: 800px)">
+  <link rel="preload" as="image" href="images/mural-bloques.webp">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js");</script>
   <script src="js/animaciones.js" defer></script>
@@ -33,10 +32,12 @@
   </header>
 
   <main id="contenido">
-    <!-- 1. Portada: los azulejos giran de bloques a nítido, como hace DLSS (js/animaciones.js) -->
+    <!-- 1. Portada: el mural pasa de bloques a nítido, como hace DLSS. Es un vídeo corto en bucle -->
     <section class="portada">
       <h1>Tu juego, a la configuración perfecta</h1>
-      <div class="mosaico" role="img" aria-label="Mural de azulejos con un castillo y un dragón: a la izquierda se ve a bloques y a la derecha, nítido."></div>
+      <div class="mural" role="img" aria-label="Mural de azulejos con un castillo y un dragón: a la izquierda se ve a bloques y a la derecha, nítido.">
+        <video src="images/mural.mp4" poster="images/mural.webp" width="1920" height="960" muted loop playsinline preload="none"></video>
+      </div>
       <div class="portada-panel">
         <p>Dinos qué tarjeta gráfica tienes y a qué juegas. Reskalia te dice qué ajustes de DLSS activar y por qué.</p>
         <p class="acciones"><a class="boton" href="public/calculadora.html">Probar la calculadora</a> <a href="public/producto.html">Ver el producto</a></p>
@@ -72,7 +73,6 @@
 
     <!-- 3. Modos de reescalado (datos de la Práctica 1). Los dibujos están a escala entre sí -->
     <section class="modos">
-      <img class="dragon-vuela" src="images/dragon-vuela.webp" alt="" width="569" height="520" loading="lazy">
       <h2>Cuánto trabaja tu tarjeta en 4K</h2>
       <p>Lo que dibuja tu tarjeta en cada modo, a escala. La IA reconstruye el resto hasta llegar a 4K (3840&nbsp;×&nbsp;2160).</p>
       <ul>
@@ -109,20 +109,20 @@
           </dl>
         </li>
       </ul>
-      <div class="carrera" aria-hidden="true">
-        <img class="caracol-corre" src="images/caracol.webp" alt="" width="228" height="260" loading="lazy">
-        <img class="liebre-corre" src="images/liebre.webp" alt="" width="330" height="197" loading="lazy">
-      </div>
     </section>
 
-    <!-- 4. Llamada a la acción: el mural gira del día a la noche -->
+    <!-- 4. Llamada a la acción: el mismo mural, que se hace de noche al llegar -->
     <section class="cierre">
-      <div class="mosaico noche" role="img" aria-label="El mismo castillo de noche, con el dragón dormido."></div>
+      <div class="mural noche" role="img" aria-label="El mismo castillo de noche, con el dragón dormido.">
+        <img src="images/mural.webp" alt="" width="1920" height="960" loading="lazy">
+        <video src="images/mural-noche.mp4" poster="images/mural-noche.webp" width="1920" height="960" muted loop playsinline preload="none"></video>
+      </div>
       <div class="cierre-panel">
         <h2>¿Quieres verlo funcionando?</h2>
         <p>Pídenos una demostración y te lo enseñamos con tu propio equipo.</p>
         <a class="boton" href="public/contacto.html">Pedir una demo</a>
       </div>
+      <button class="pausa" type="button" hidden>Pausar animación</button>
     </section>
   </main>
 
