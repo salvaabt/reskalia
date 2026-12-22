@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reskalia | Tu juego, a la configuración perfecta</title>
+  <meta name="description" content="Reskalia te recomienda la configuración gráfica ideal según tu tarjeta y tu juego.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="logo" href="index.html">Reskalia</a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="public/producto.html">Producto</a></li>
+        <li><a href="public/calculadora.html">Calculadora</a></li>
+        <li><a href="public/startup.html">Startup</a></li>
+        <li><a href="public/equipo.html">Equipo</a></li>
+        <li><a href="public/blog.html">Blog</a></li>
+        <li><a href="public/socios.html">Socios</a></li>
+        <li><a href="public/faq-legal.html">Ayuda y legal</a></li>
+        <li><a href="public/contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Presentación: qué es Reskalia -->
+    <section class="portada">
+      <div>
+        <h1>Tu juego, a la configuración perfecta</h1>
+        <p class="entrada">Dinos qué tarjeta gráfica tienes y a qué juegas. Reskalia te dice qué ajustes de DLSS activar y por qué.</p>
+        <p><a class="boton" href="public/calculadora.html">Probar la calculadora</a> <a class="enlace" href="public/producto.html">Ver el producto</a></p>
+      </div>
+
+      <!-- Cada rectángulo está a escala respecto a una pantalla 4K -->
+      <figure>
+        <div class="pantalla">
+          <span>4K · 3840 × 2160</span>
+          <div class="modo calidad"><span>Calidad · 1440p</span></div>
+          <div class="modo rendimiento"><span>Rendimiento · 1080p</span></div>
+          <div class="modo ultra"><span>Ultra · 720p</span></div>
+        </div>
+        <figcaption>Lo que dibuja tu tarjeta en cada modo, a escala. La IA reconstruye el resto hasta llegar a 4K.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 2. Beneficios -->
+    <section class="bloque">
+      <h2>Menos menús, más juego</h2>
+      <div class="columnas">
+        <article>
+          <h3>Sabes qué puedes activar</h3>
+          <p>No todas las tarjetas admiten lo mismo. Frame Generation, por ejemplo, necesita una GeForce RTX 40 o 50.</p>
+        </article>
+        <article>
+          <h3>Eliges entre nitidez y fluidez</h3>
+          <p>Te explicamos qué ganas y qué pierdes en cada modo, sin tecnicismos.</p>
+        </article>
+        <article>
+          <h3>Evitas ajustes que empeoran</h3>
+          <p>Con pocos FPS de base, generar fotogramas añade retardo. Te avisamos antes de activarlo.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Modos de reescalado (datos de la Práctica 1) -->
+    <section class="bloque">
+      <h2>Cuánto trabaja tu tarjeta en 4K</h2>
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr><th>Modo</th><th>Resolución interna</th><th>Píxeles que dibuja</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Calidad</td><td>2560 × 1440</td><td>44,4 %</td></tr>
+            <tr><td>Equilibrado</td><td>2227 × 1253</td><td>33,6 %</td></tr>
+            <tr><td>Rendimiento</td><td>1920 × 1080</td><td>25 %</td></tr>
+            <tr><td>Ultra rendimiento</td><td>1280 × 720</td><td>11,1 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. Llamada a la acción -->
+    <section class="bloque cierre">
+      <h2>¿Quieres verlo funcionando?</h2>
+      <p>Pídenos una demostración y te lo enseñamos con tu propio equipo.</p>
+      <p><a class="boton" href="public/contacto.html">Pedir una demo</a></p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>Reskalia es una startup ficticia creada para la asignatura Fundamentos de Ingeniería Informática (UFV).</p>
+  </footer>
+</body>
+</html>
