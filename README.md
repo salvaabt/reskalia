@@ -43,7 +43,8 @@ _Pendiente (CPO)._
 
 ### 3. Tecnologías utilizadas
 - **HTML:** estructura y contenido de las páginas.
-- **CSS:** diseño, en una hoja global compartida (`css/style.css`).
+- **CSS:** diseño, en una hoja global compartida (`css/style.css`). La guía de estilo está en `docs/DISENO.md`.
+- **Canva:** las ilustraciones se generaron con su IA. Después se dividieron en azulejos y se pixelaron con un script de Python.
 - **JavaScript:** _pendiente (CTO)._
 - **Git, GitHub y GitHub Pages:** control de versiones y publicación.
 
@@ -53,18 +54,19 @@ _Pendiente (CMO)._
 ### 5. Descripción del trabajo realizado
 **Organización.** Repartimos los siete roles entre los cuatro integrantes. Cada uno se encarga de las páginas de su área, de su perfil y de su parte de este documento.
 
-**Estructura.** `index.html` está en la raíz para que GitHub Pages lo muestre como portada. Las demás páginas están en `public/`, los estilos en `css/`, los scripts en `js/` y las imágenes en `images/`.
+**Estructura.** `index.html` está en la raíz para que GitHub Pages lo muestre como portada. Las demás páginas están en `public/`, los estilos en `css/`, los scripts en `js/`, las imágenes en `images/` y la guía de estilo en `docs/`.
 
 **Proceso.** Primero se crearon las carpetas y todas las páginas con el menú y un texto provisional, para que no hubiera enlaces rotos. Después se publicó la web, y cada integrante completa sus páginas sobre esa base.
 
 **Tareas de cada integrante:**
-- **Salvador Abt:** repositorio, estructura, portada, página de equipo con el organigrama, perfil personal, publicación en GitHub Pages y esquema del README. Usó Claude (IA) para generar y revisar el código y los textos.
+- **Salvador Abt:** repositorio, estructura, portada, base del diseño visual, página de equipo con el organigrama, perfil personal, publicación en GitHub Pages y esquema del README. Usó Claude (IA) para generar y revisar el código y los textos.
 - **Pablo Cabezas:** _pendiente._
 - **Pablo Oliveri:** _pendiente._
 - **Ian San Frutos:** _pendiente._
 
 ### 6. Problemas encontrados
 - **GitHub rechazó la primera subida (error GH007).** Los commits llevaban un correo que la cuenta tenía protegido. Se solucionó desactivando en los ajustes de GitHub el bloqueo de subidas que muestran el correo.
+- **El primer diseño parecía una plantilla** y no mostraba qué hace el producto. Se rehízo con un mural que pasa de bloques a nítido, como hace DLSS.
 - _Pendiente: añadir los problemas de cada integrante._
 
 ### 7. Conclusiones
