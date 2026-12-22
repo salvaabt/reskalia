@@ -34,7 +34,7 @@ Nada se mueve solo: la web responde a lo que hace el visitante.
 - **Esquema de modos:** son botones de opción (`radio`). Al elegir uno, el CSS cambia `--ancho` con `:has()`. No usa JavaScript.
 - **Placas (`.puesto`):** las del organigrama y el mapa. Dentro de `.areas` se unen con líneas; dentro de `.rama` van una debajo de otra. Sirven para pasos, socios o cualquier lista que lleve a otra página.
 
-## Por hacer (Pablo Oliveri)
+## Por hacer (Ian)
 - Ilustraciones para `startup.html`, `blog.html` y `socios.html`.
 - Icono de la pestaña e imagen para compartir el enlace.
 - Ajustar los colores y proponer mejoras.

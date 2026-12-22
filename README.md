@@ -12,8 +12,8 @@ Práctica 2 de Fundamentos de Ingeniería Informática, UFV. Grupo B2 1.
 |---|---|---|
 | Salvador Abt | salvaabt | CEO y COO |
 | Pablo Cabezas | Pendiente | CPO y CFO |
-| Pablo Oliveri | pabloliveri | CMO y UX/UI Lead |
-| Ian San Frutos | Pendiente | CTO |
+| Pablo Oliveri | pabloliveri | CTO |
+| Ian San Frutos | Pendiente | CMO y UX/UI Lead |
 
 ## Mapa de navegación (sitemap)
 
@@ -38,8 +38,8 @@ _Pendiente (CPO)._
 ### 2. Criterios de asignación de roles
 - **Salvador Abt, CEO y COO:** asume las decisiones importantes del proyecto y la organización del tiempo, las tareas y los problemas que surgen. Eligió este rol porque considera que son sus puntos fuertes.
 - **Pablo Cabezas, CPO y CFO:** _pendiente._
-- **Pablo Oliveri, CMO y UX/UI Lead:** _pendiente._
-- **Ian San Frutos, CTO:** _pendiente._
+- **Pablo Oliveri, CTO:** _pendiente._
+- **Ian San Frutos, CMO y UX/UI Lead:** _pendiente._
 
 ### 3. Tecnologías utilizadas
 - **HTML:** estructura y contenido de las páginas.
