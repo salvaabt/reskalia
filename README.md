@@ -54,7 +54,7 @@ _Pendiente (CMO)._
 ### 5. Descripción del trabajo realizado
 **Organización.** Repartimos los siete roles entre los cuatro integrantes. Cada uno se encarga de las páginas de su área, de su perfil y de su parte de este documento.
 
-**Estructura.** `index.html` está en la raíz para que GitHub Pages lo muestre como portada. Las demás páginas están en `public/`, los estilos en `css/`, los scripts en `js/`, las imágenes en `images/` y la guía de estilo en `docs/`.
+**Estructura.** `index.html` está en la raíz para que GitHub Pages lo muestre como portada. Las demás páginas están en `public/`, los estilos en `css/`, los scripts en `js/`, las imágenes en `images/`, los datos de los modos de DLSS en `data/` y la guía de estilo en `docs/`. `404.html` es la página que aparece cuando un enlace no existe.
 
 **Proceso.** Primero se crearon las carpetas y todas las páginas con el menú y un texto provisional, para que no hubiera enlaces rotos. Después se publicó la web, y cada integrante completa sus páginas sobre esa base.
 
