@@ -12,7 +12,7 @@ Práctica 2 de Fundamentos de Ingeniería Informática, UFV. Grupo B2 1.
 |---|---|---|
 | Salvador Abt | salvaabt | CEO y COO |
 | Pablo Cabezas | Pendiente | CPO y CFO |
-| Pablo Oliveri | Pendiente | CTO |
+| Pablo Oliveri | pabloliveri | CTO |
 | Ian San Frutos | Pendiente | CMO y UX/UI Lead |
 
 ## Mapa de navegación (sitemap)
