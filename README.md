@@ -1,1 +1,57 @@
-# reskalia
+# Reskalia
+
+Startup ficticia que recomienda la configuración gráfica (DLSS) según la tarjeta y el juego de cada usuario.
+Práctica 2 de Fundamentos de Ingeniería Informática, UFV. Grupo B2 1.
+
+- **Web:** https://salvaabt.github.io/reskalia/
+- **Repositorio:** https://github.com/salvaabt/reskalia
+
+## Equipo y roles
+
+| Integrante | Usuario de GitHub | Rol |
+|---|---|---|
+| Salvador Abt | salvaabt | CEO y COO |
+| Pablo Cabezas | Pendiente | Pendiente |
+| Pablo Oliveri | Pendiente | Pendiente |
+| Ian San Frutos | Pendiente | Pendiente |
+
+## Mapa de navegación (sitemap)
+
+```mermaid
+graph TD
+  A[index.html] --> B[producto]
+  A --> C[calculadora]
+  A --> D[startup]
+  A --> E[equipo]
+  A --> F[blog]
+  A --> G[socios]
+  A --> H[faq-legal]
+  A --> I[contacto]
+  E --> J[4 páginas personales]
+```
+
+## Documento de Diseño Detallado (DDD)
+
+### 1. Diseño del producto
+_Pendiente (CPO)._
+
+### 2. Criterios de asignación de roles
+_Pendiente (cada integrante justifica el suyo)._
+
+### 3. Tecnologías utilizadas
+- **HTML:** estructura y contenido de las páginas.
+- **CSS:** diseño, en una hoja global compartida (`css/style.css`).
+- **JavaScript:** _pendiente (CTO)._
+- **Git, GitHub y GitHub Pages:** control de versiones y publicación.
+
+### 4. Selección de socios
+_Pendiente (CMO)._
+
+### 5. Descripción del trabajo realizado
+_Pendiente (todos)._
+
+### 6. Problemas encontrados
+_Pendiente (todos)._
+
+### 7. Conclusiones
+_Pendiente (todos)._
