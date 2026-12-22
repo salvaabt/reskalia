@@ -36,7 +36,10 @@ graph TD
 _Pendiente (CPO)._
 
 ### 2. Criterios de asignación de roles
-_Pendiente (cada integrante justifica el suyo)._
+- **Salvador Abt, CEO y COO:** asume las decisiones importantes del proyecto y la organización del tiempo, las tareas y los problemas que surgen. Eligió este rol porque considera que son sus puntos fuertes.
+- **Pablo Cabezas:** _pendiente._
+- **Pablo Oliveri:** _pendiente._
+- **Ian San Frutos:** _pendiente._
 
 ### 3. Tecnologías utilizadas
 - **HTML:** estructura y contenido de las páginas.
@@ -51,7 +54,8 @@ _Pendiente (CMO)._
 _Pendiente (todos)._
 
 ### 6. Problemas encontrados
-_Pendiente (todos)._
+- **GitHub rechazó la primera subida (error GH007).** Los commits llevaban un correo que la cuenta tenía protegido. Se solucionó desactivando en los ajustes de GitHub el bloqueo de subidas que muestran el correo.
+- _Pendiente: añadir los problemas de cada integrante._
 
 ### 7. Conclusiones
 _Pendiente (todos)._
