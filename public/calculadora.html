@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,6 +7,7 @@
   <title>Calculadora | Reskalia</title>
   <meta name="description" content="Calculadora de Reskalia.">
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/calculadora.js" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -24,14 +26,29 @@
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
     </nav>
-    <!-- En el móvil, este enlace baja al menú del pie -->
     <a class="ir-al-menu" href="#menu">Menú</a>
   </header>
 
   <main id="contenido">
     <section class="bloque">
-      <h1>Calculadora</h1>
-      <p>Página en construcción.</p>
+      <h1>Calculadora DLSS</h1>
+      <p>Selecciona un modo DLSS para consultar su resolución interna y el porcentaje de píxeles respecto a 4K.</p>
+
+      <div class="campo-formulario">
+        <label for="modo-dlss">Selecciona el modo DLSS:</label>
+        <select id="modo-dlss">
+          <option value="">Elige un modo</option>
+          <option value="calidad">Calidad</option>
+          <option value="equilibrado">Equilibrado</option>
+          <option value="rendimiento">Rendimiento</option>
+          <option value="ultra">Ultra rendimiento</option>
+        </select>
+      </div>
+
+      <div id="resultado-calculadora" aria-live="polite">
+        <h2>Resultados</h2>
+        <p>Selecciona un modo para ver los resultados.</p>
+      </div>
     </section>
   </main>
 
