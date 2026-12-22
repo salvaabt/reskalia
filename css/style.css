@@ -133,7 +133,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* Llamada a la acción */
 .cierre { --alto: clamp(520px, 80svh, 50vw); position: relative; display: flex; align-items: flex-end; height: var(--alto); }
 .cierre-panel { position: relative; z-index: 1; width: min(46%, 42rem); padding: 2rem 2.5rem 2.5rem var(--margen); background: var(--amarillo); }
-.cierre h2 { color: var(--cobalto-hondo); }
+.cierre h1, .cierre h2 { color: var(--cobalto-hondo); }
 .cierre p { margin: 0.75rem 0 1.5rem; }
 .cierre .boton { color: var(--esmalte); background: var(--cobalto-hondo); }
 .cierre .boton:hover { background: var(--cobalto); }
