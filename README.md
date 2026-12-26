@@ -11,7 +11,7 @@ Práctica 2 de Fundamentos de Ingeniería Informática, UFV. Grupo B2 1.
 | Integrante | Usuario de GitHub | Rol |
 |---|---|---|
 | Salvador Abt | salvaabt | CEO y COO |
-| Pablo Cabezas | Pendiente | CPO y CFO |
+| Pablo Cabezas | PabloCabezas1004 | CPO y CFO |
 | Pablo Oliveri | pabloliveri | CTO |
 | Ian San Frutos | Pendiente | CMO y UX/UI Lead |
 
@@ -33,11 +33,17 @@ graph TD
 ## Documento de Diseño Detallado (DDD)
 
 ### 1. Diseño del producto
-_Pendiente (CPO)._
+Reskalia es un asistente web que traduce las tecnologías de renderizado neuronal de NVIDIA DLSS en recomendaciones claras según la tarjeta gráfica GeForce RTX, la resolución de pantalla (1080p, 1440p QHD o 4K) y el tipo de juego de cada usuario.
+
+El producto se articula en cuatro funciones principales basadas en nuestro estudio técnico sobre gráficos acelerados por IA:
+- **Comprobación de compatibilidad por arquitectura RTX:** identifica qué tecnologías soporta cada GPU (Ray Reconstruction en todas las GeForce RTX, Frame Generation en las series RTX 40 y 50, Multi Frame Generation en exclusiva para la serie RTX 50 y renderizado neuronal generativo de DLSS 5 a partir de una GPU equivalente a la RTX 4070).
+- **Selección de modos de Super Resolution o DLAA:** recomienda el equilibrio entre nitidez y rendimiento en 4K según los píxeles renderizados de forma nativa en cada modo —Calidad (2560 × 1440, 44,4 %), Equilibrado (2227 × 1253, 33,64 %), Rendimiento (1920 × 1080, 25 %) y Ultra rendimiento (1280 × 720, 11,11 %)— o activa DLAA (suavizado mediante red neuronal de tipo transformer a resolución nativa) cuando sobra potencia gráfica.
+- **Control de FPS base y latencia (`input lag`):** comprueba que el equipo alcance entre 60 y 90 FPS base antes de recomendar Frame Generation para evitar artefactos visuales y retardo, y desactiva DLSS 5 en juegos competitivos por su caída aproximada del 50 % de FPS y el incremento de 8–9 ms de latencia en 4K.
+- **Modelo de planes ficticios (CFO):** estructura el acceso en tres niveles adaptados a distintos perfiles de usuario: **Plan Jugador** (0 €/mes), **Plan Pro** (4,99 €/mes) y **Plan Estudio** (19,99 €/mes).
 
 ### 2. Criterios de asignación de roles
 - **Salvador Abt, CEO y COO:** asume las decisiones importantes del proyecto y la organización del tiempo, las tareas y los problemas que surgen. Eligió este rol porque considera que son sus puntos fuertes.
-- **Pablo Cabezas, CPO y CFO:** _pendiente._
+- **Pablo Cabezas, CPO y CFO:** como CPO define las funcionalidades del asistente de configuración gráfica para que resuelvan dudas reales de los jugadores sobre compatibilidad, nitidez y latencia. Como CFO estructura los tres planes de precios y analiza la viabilidad del producto. Asumió ambos roles por su interés en conectar el análisis técnico con las necesidades del usuario y el modelo de negocio.
 - **Pablo Oliveri, CTO:** _pendiente._
 - **Ian San Frutos, CMO y UX/UI Lead:** _pendiente._
 
@@ -60,7 +66,7 @@ _Pendiente (CMO)._
 
 **Tareas de cada integrante:**
 - **Salvador Abt:** repositorio, estructura, portada, base del diseño visual, página de equipo con el organigrama, perfil personal, publicación en GitHub Pages y esquema del README. Usó Claude (IA) para generar y revisar el código y los textos.
-- **Pablo Cabezas:** _pendiente._
+- **Pablo Cabezas:** desarrollo completo de la página de producto (`public/producto.html`) con los datos técnicos de DLSS y la tabla comparativa de planes, redacción de la página de ayuda y textos legales (`public/faq-legal.html`), creación de su ficha personal (`public/pablo-cabezas.html`) con su fotografía (`images/pablo-cabezas.jpg`) y redacción del apartado de diseño del producto y su seguimiento en el README. Usó Gemini (IA) como apoyo para estructurar el código HTML y revisar los textos.
 - **Pablo Oliveri:** _pendiente._
 - **Ian San Frutos:** _pendiente._
 
@@ -68,10 +74,11 @@ _Pendiente (CMO)._
 - **GitHub rechazó la primera subida (error GH007).** Los commits llevaban un correo que la cuenta tenía protegido. Se solucionó desactivando en los ajustes de GitHub el bloqueo de subidas que muestran el correo.
 - **El primer diseño parecía una plantilla** y no mostraba qué hace el producto. Se rehízo con un mural que pasa de bloques a nítido, como hace DLSS.
 - **La web resultaba muy estática.** Se probaron dos versiones con animaciones (azulejos que giraban y un mural en movimiento), pero quedaban forzadas. Al final se optó por partes que controla el visitante y que explican el producto: el comparador, el esquema de modos a escala y el mapa de la web.
+- **Atribución de commits y rutas de imagen (Pablo Cabezas).** Al principio hubo que configurar el correo vinculado a GitHub en Git (`user.email`) para que los commits quedaran asociados correctamente a la cuenta, además de renombrar la fotografía de perfil de `.jpeg` a `.jpg` para que coincidiera exactamente con la ruta del HTML en GitHub Pages y hacer `git pull` antes de cada `git push` para sincronizar cambios con el resto del equipo.
 - _Pendiente: añadir los problemas de cada integrante._
 
 ### 7. Conclusiones
 - **Salvador Abt:** he aprendido a organizar y repartir el trabajo de un grupo: quién hace cada página, en qué orden y para qué día. Lo más difícil fue entender Git y sus errores, como el GH007, que bloqueó la primera subida por la privacidad del correo. La próxima vez haría un boceto antes de programar, porque el diseño cambió varias veces y un dibujo previo habría ahorrado parte de ese trabajo.
-- **Pablo Cabezas:** _pendiente._
+- **Pablo Cabezas:** he aprendido a trasladar un análisis técnico complejo sobre DLSS a una estructura web clara en HTML semántico manteniendo coherencia con la hoja de estilos compartida del equipo, así como a trabajar de forma coordinada en un mismo repositorio con Git (`add`, `commit`, `pull` y `push`). Lo más delicado fue cuidar los detalles de rutas, extensiones de archivo y sincronización antes de subir cambios para no pisar el trabajo de los demás.
 - **Pablo Oliveri:** _pendiente._
 - **Ian San Frutos:** _pendiente._
