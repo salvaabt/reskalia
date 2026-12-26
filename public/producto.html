@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Producto | Reskalia</title>
-  <meta name="description" content="Producto de Reskalia.">
+  <meta name="description" content="Descubre cómo Reskalia te ayuda a configurar DLSS según tu tarjeta gráfica y tu juego.">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
@@ -31,7 +31,113 @@
   <main id="contenido">
     <section class="bloque">
       <h1>Producto</h1>
-      <p>Página en construcción.</p>
+      <p>Reskalia es un asistente de configuración gráfica que traduce las tecnologías de renderizado neuronal de NVIDIA DLSS en ajustes claros para tu tarjeta gráfica y tu estilo de juego.</p>
+      <p class="acciones">
+        <a class="boton" href="calculadora.html">Probar la calculadora</a>
+        <a href="contacto.html">Solicitar una demostración</a>
+      </p>
+    </section>
+
+    <section class="bloque" aria-labelledby="titulo-problema">
+      <h2 id="titulo-problema">El problema que resuelve Reskalia</h2>
+      <p>El salto hacia resoluciones 1440p (QHD) y 4K junto con el trazado de rayos en tiempo real (Real-Time Ray Tracing) hace que el renderizado tradicional resulte insuficiente para muchos equipos. Aunque las tarjetas GeForce RTX incorporan núcleos especializados en IA (Tensor Cores) para aliviar esa carga, configurar mal estas opciones puede empeorar la experiencia.</p>
+      <p>Muchos jugadores activan ajustes a ciegas sin saber si su GPU es compatible o si parten de suficientes fotogramas por segundo (FPS). Por ejemplo, activar Frame Generation con solo 30 FPS de base genera artefactos visuales y aumenta el retardo de entrada (input lag), y utilizar el renderizado neuronal generativo de DLSS 5 en juegos competitivos reduce los FPS alrededor de un 50 % y añade entre 8 y 9 ms de latencia en 4K.</p>
+    </section>
+
+    <section class="bloque" aria-labelledby="titulo-funciones">
+      <h2 id="titulo-funciones">Funciones principales</h2>
+      <ul>
+        <li><strong>Comprobación de compatibilidad por arquitectura GPU:</strong> identifica qué funciones admite exactamente tu tarjeta GeForce RTX. Ray Reconstruction funciona en todas las GeForce RTX, Frame Generation exige las series RTX 40 o 50, Multi Frame Generation (hasta tres fotogramas generados por cada fotograma renderizado) es exclusiva de la serie RTX 50 y el renderizado neuronal generativo de DLSS 5 requiere al menos una GPU de gama media-alta equivalente a la RTX 4070.</li>
+        <li><strong>Selección del modo óptimo de Super Resolution o DLAA:</strong> calcula el equilibrio entre nitidez y rendimiento en 4K (3840 × 2160) según los píxeles renderizados de forma nativa en cada modo: Calidad (2560 × 1440, 44,4 %), Equilibrado (2227 × 1253, 33,64 %), Rendimiento (1920 × 1080, 25 %) y Ultra rendimiento (1280 × 720, 11,11 %). Cuando sobra potencia gráfica, recomienda DLAA para suavizar bordes a resolución nativa mediante una red neuronal de tipo transformer sin el desenfoque ni las estelas fantasma (ghosting) del TAA clásico.</li>
+        <li><strong>Control de FPS base y latencia (input lag):</strong> verifica si el equipo alcanza los 60–90 FPS base necesarios antes de recomendar Frame Generation. Si el juego parte de 30 FPS o menos, aconseja reducir primero la calidad nativa para evitar artefactos y retardo.</li>
+        <li><strong>Optimización de Ray Tracing y tecnologías neuronales:</strong> recomienda activar Ray Reconstruction para sustituir los filtros tradicionales (denoisers) por una red neuronal que elimina el ruido del trazado de rayos conservando el detalle de iluminación, y evalúa el impacto en memoria VRAM y consumo energético (que puede superar los 100 W adicionales con DLSS 5).</li>
+      </ul>
+    </section>
+
+    <section class="bloque" aria-labelledby="titulo-pasos">
+      <h2 id="titulo-pasos">Cómo funciona en 3 pasos</h2>
+      <ol>
+        <li><strong>Indica tu tarjeta gráfica y la resolución de tu pantalla:</strong> selecciona tu modelo de GPU (series RTX 20/30, RTX 40 o RTX 50) y tu resolución objetivo (1080p, 1440p QHD o 4K).</li>
+        <li><strong>Define el tipo de juego y tu prioridad:</strong> especifica si buscas máxima velocidad de respuesta en títulos competitivos (por encima de 100 FPS) o calidad visual con trazado de rayos y acabados fotorrealistas.</li>
+        <li><strong>Aplica la configuración recomendada:</strong> Reskalia te indica qué modo de reescalado o DLAA activar, si conviene encender Ray Reconstruction o Frame Generation y qué ajustes evitar para no penalizar la fluidez ni la latencia.</li>
+      </ol>
+    </section>
+
+    <section class="bloque" aria-labelledby="titulo-casos">
+      <h2 id="titulo-casos">Casos de uso</h2>
+
+      <article>
+        <h3>Juegos competitivos con mínimo input lag</h3>
+        <p>En partidas multijugador donde la velocidad de reacción es clave y se buscan tasas superiores a 100 FPS, Reskalia prioriza los modos Calidad o Equilibrado para reducir la carga de la GPU sin añadir retardo, desactivando modelos generativos como DLSS 5 (que penalizan los FPS en torno a un 50 % y suman 8–9 ms de input lag en 4K).</p>
+      </article>
+
+      <article>
+        <h3>Aventuras con Ray Tracing en 4K</h3>
+        <p>Para títulos exigentes con trazado de rayos en resoluciones 4K, combina el reescalado desde 1920 × 1080 (modo Rendimiento) o 2227 × 1253 (Equilibrado) con Ray Reconstruction. En tarjetas RTX 40 o 50 que ya superan los 60–90 FPS base, activa también Frame Generation o Multi Frame Generation para maximizar la fluidez.</p>
+      </article>
+
+      <article>
+        <h3>Títulos con renderizado neuronal y motores modernos</h3>
+        <p>En videojuegos desarrollados sobre motores como Unreal Engine 5 o Unity, o en títulos con soporte oficial de DLSS 5 como NBA 2K27, ajusta la configuración en equipos equivalentes a una RTX 4070 o superior para mejorar texturas, luces y sombras sin comprometer la estabilidad térmica ni eléctrica.</p>
+      </article>
+
+      <article>
+        <h3>Máxima nitidez a resolución nativa</h3>
+        <p>Cuando el equipo ya alcanza una tasa de fotogramas fluida en 1080p o 1440p, recomienda activar DLAA en lugar de TAA o del costoso DSR, logrando bordes limpios y estables sin perder resolución nativa.</p>
+      </article>
+    </section>
+
+    <section class="bloque" aria-labelledby="titulo-planes">
+      <h2 id="titulo-planes">Planes y precios</h2>
+      <p>Elige el plan de Reskalia que mejor se adapte a tu forma de jugar o al tamaño de tu estudio (proyecto académico ficticio sin cobros reales).</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Características</th>
+            <th scope="col">Plan Jugador (0 €/mes)</th>
+            <th scope="col">Plan Pro (4,99 €/mes)</th>
+            <th scope="col">Plan Estudio (19,99 €/mes)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Calculadora web de modos DLSS y 4K</th>
+            <td>Incluida</td>
+            <td>Incluida</td>
+            <td>Incluida</td>
+          </tr>
+          <tr>
+            <th scope="row">Comprobación de compatibilidad RTX</th>
+            <td>Básica (Super Resolution y DLAA)</td>
+            <td>Completa (Ray Reconstruction, Frame Generation y DLSS 5)</td>
+            <td>Completa para múltiples configuraciones</td>
+          </tr>
+          <tr>
+            <th scope="row">Alertas de FPS base y latencia (input lag)</th>
+            <td>Recomendaciones generales</td>
+            <td>Análisis detallado por resolución y género</td>
+            <td>Análisis detallado y comparativa de hardware</td>
+          </tr>
+          <tr>
+            <th scope="row">Perfiles guardados de juegos</th>
+            <td>Hasta 3 perfiles</td>
+            <td>Ilimitados</td>
+            <td>Ilimitados y compartibles en equipo</td>
+          </tr>
+          <tr>
+            <th scope="row">Soporte y demostraciones</th>
+            <td>Ayuda y preguntas frecuentes</td>
+            <td>Soporte prioritario por correo</td>
+            <td>Demostración personalizada con vuestro equipo</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="acciones">
+        <a class="boton" href="calculadora.html">Calcular mi configuración</a>
+        <a href="contacto.html">Pedir demo para estudio</a>
+      </p>
     </section>
   </main>
 
