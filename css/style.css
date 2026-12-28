@@ -147,6 +147,12 @@ img { display: block; max-width: 100%; height: auto; }
 
 .bloque h1, .bloque h2 { margin-bottom: 1.25rem; }
 .bloque p + p { margin-top: 1rem; }
+/* Aire entre los casos de uso (Producto) y las preguntas frecuentes (Ayuda y legal) */
+.bloque article + article { margin-top: 2.25rem; }
+.bloque article h3 { margin-bottom: 0.6rem; }
+.bloque details + details { margin-top: 1rem; }
+.bloque summary { cursor: pointer; }
+.bloque details p { margin-top: 0.5rem; }
 
 /* Páginas personales */
 .perfil { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 0 clamp(2rem, 5vw, 5rem); align-items: center; }
