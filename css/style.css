@@ -203,6 +203,14 @@ img { display: block; max-width: 100%; height: auto; }
 #resultado-calculadora { max-width: 36rem; margin-top: 2rem; padding: 1.5rem; background: var(--celeste); border-left: 6px solid var(--amarillo); }
 #resultado-calculadora h2 { font-size: clamp(1.45rem, 2.2vw, 1.9rem); margin-bottom: 0.75rem; }
 
+/* Tabla de planes: en el móvil se desliza de lado dentro de su caja */
+.tabla { overflow-x: auto; margin: 2rem 0; }
+.tabla:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; }
+.tabla table { width: 100%; min-width: 46rem; border-collapse: collapse; }
+.tabla th, .tabla td { padding: 0.8rem 1rem; text-align: left; vertical-align: top; border-bottom: 2px solid var(--junta); }
+.tabla thead th { color: var(--esmalte); background: var(--cobalto); }
+.tabla tbody th { color: var(--cobalto); }
+
 /* Pie */
 .pie { padding: 3rem var(--margen); color: var(--esmalte); background: var(--cobalto-hondo); }
 .pie ul { display: flex; flex-wrap: wrap; gap: 0 2rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
