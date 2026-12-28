@@ -43,15 +43,21 @@ El producto se articula en cuatro funciones principales basadas en nuestro estud
 
 ### 2. Criterios de asignación de roles
 - **Salvador Abt, CEO y COO:** asume las decisiones importantes del proyecto y la organización del tiempo, las tareas y los problemas que surgen. Eligió este rol porque considera que son sus puntos fuertes.
+<<<<<<< HEAD
 - **Pablo Cabezas, CPO y CFO:** como CPO define las funcionalidades del asistente de configuración gráfica para que resuelvan dudas reales de los jugadores sobre compatibilidad, nitidez y latencia. Como CFO estructura los tres planes de precios y analiza la viabilidad del producto. Asumió ambos roles por su interés en conectar el análisis técnico con las necesidades del usuario y el modelo de negocio.
 - **Pablo Oliveri, CTO:** _pendiente._
+=======
+- **Pablo Cabezas, CPO y CFO:** _pendiente._
+- **Pablo Oliveri, CTO:** se encarga de la parte técnica, del desarrollo de las funcionalidades y de comprobar que la web funciona correctamente. Eligió este rol porque le interesa la parte tecnológica del proyecto y quería responsabilizarse del desarrollo y funcionamiento de las funcionalidades de la página web.
+>>>>>>> 69f9961 (Update README documentation)
 - **Ian San Frutos, CMO y UX/UI Lead:** _pendiente._
 
 ### 3. Tecnologías utilizadas
+Pablo Oliveri (CTO)._calculadora y formulario._
 - **HTML:** estructura y contenido de las páginas.
 - **CSS:** diseño, en una hoja global compartida (`css/style.css`). La guía de estilo está en `docs/DISENO.md`.
 - **Canva y Python:** las ilustraciones se generaron con IA en Canva. Con un script de Python se dividieron en azulejos y se hizo la versión a bloques.
-- **JavaScript:** `js/comparador.js` mueve la barra de la portada, que compara el mural a bloques con el nítido. _Pendiente (CTO): calculadora y formulario._
+- **JavaScript:** `js/comparador.js` mueve la barra de la portada, que compara el mural a bloques con el nítido. 
 - **Git, GitHub y GitHub Pages:** control de versiones y publicación.
 
 ### 4. Selección de socios
@@ -66,8 +72,13 @@ _Pendiente (CMO)._
 
 **Tareas de cada integrante:**
 - **Salvador Abt:** repositorio, estructura, portada, base del diseño visual, página de equipo con el organigrama, perfil personal, publicación en GitHub Pages y esquema del README. Usó Claude (IA) para generar y revisar el código y los textos.
+<<<<<<< HEAD
 - **Pablo Cabezas:** desarrollo completo de la página de producto (`public/producto.html`) con los datos técnicos de DLSS y la tabla comparativa de planes, redacción de la página de ayuda y textos legales (`public/faq-legal.html`), creación de su ficha personal (`public/pablo-cabezas.html`) con su fotografía (`images/pablo-cabezas.jpg`) y redacción del apartado de diseño del producto y su seguimiento en el README. Usó Gemini (versión web gratuita) como apoyo para estructurar el código HTML, adaptar los datos técnicos del trabajo sobre DLSS y revisar los textos. Lo eligió por su rapidez para ajustar el contenido a las plantillas compartidas del grupo y por explicar paso a paso cada etiqueta y comando de Git. Como límites observó que no tiene acceso directo al repositorio ni a los archivos locales —por lo que hubo que pasarle las plantillas exactas del equipo para no alterar estilos ni inventar datos— y que requiere revisión manual de rutas, extensiones de archivo (`.jpeg` frente a `.jpg`) y bloques largos que podían quedar cortados al copiarlos.
 - **Pablo Oliveri:** _pendiente._
+=======
+- **Pablo Cabezas:** desarrollo completo de la página de producto (`public/producto.html`) con los datos técnicos de DLSS y la tabla comparativa de planes, redacción de la página de ayuda y textos legales (`public/faq-legal.html`), creación de su ficha personal (`public/pablo-cabezas.html`) con su fotografía (`images/pablo-cabezas.jpg`) y redacción del apartado de diseño del producto y su seguimiento en el README. Usó Gemini (IA) como apoyo para estructurar el código HTML y revisar los textos.
+- **Pablo Oliveri:** Desarrollo de la página personal, creación del formulario de contacto con validación en JavaScript, desarrollo de la calculadora DLSS con sus cuatro modos de funcionamiento, comprobación de las funcionalidades y subida de las contribuciones al repositorio mediante Git y GitHub. Uso de ChatGPT (IA) como apoyo para generar, revisar y comprender el código.
+>>>>>>> d45f3dfea966d9d1d37bef65d93fd18950f79147
 - **Ian San Frutos:** _pendiente._
 
 ### 6. Problemas encontrados
@@ -79,6 +90,11 @@ _Pendiente (CMO)._
 
 ### 7. Conclusiones
 - **Salvador Abt:** he aprendido a organizar y repartir el trabajo de un grupo: quién hace cada página, en qué orden y para qué día. Lo más difícil fue entender Git y sus errores, como el GH007, que bloqueó la primera subida por la privacidad del correo. La próxima vez haría un boceto antes de programar, porque el diseño cambió varias veces y un dibujo previo habría ahorrado parte de ese trabajo.
+<<<<<<< HEAD
 - **Pablo Cabezas:** he aprendido a trasladar un análisis técnico complejo sobre DLSS a una estructura web clara en HTML semántico manteniendo coherencia con la hoja de estilos compartida del equipo, así como a trabajar de forma coordinada en un mismo repositorio con Git (`add`, `commit`, `pull` y `push`). Lo más delicado fue cuidar los detalles de rutas, extensiones de archivo y sincronización antes de subir cambios para no pisar el trabajo de los demás.
 - **Pablo Oliveri:** _pendiente._
+=======
+- **Pablo Cabezas:** _pendiente._
+- **Pablo Oliveri:** He aprendido a desarrollar funcionalidades web con HTML y JavaScript y a trabajar con Git y GitHub en un proyecto compartido. Lo más difícil fue conectar correctamente los archivos y solucionar errores durante el desarrollo. La próxima vez intentaría planificar mejor el código y probar cada funcionalidad desde el principio para evitar problemas al final.
+>>>>>>> 69f9961 (Update README documentation)
 - **Ian San Frutos:** _pendiente._
