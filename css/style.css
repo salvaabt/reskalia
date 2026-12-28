@@ -191,6 +191,18 @@ img { display: block; max-width: 100%; height: auto; }
 .mapa a.puesto:hover { color: var(--esmalte); background: var(--cobalto); }
 .mapa .rama a.puesto::before { content: ""; height: 1.25rem; bottom: calc(100% + 3px); left: calc(50% - 1.5px); }
 
+/* Formulario de contacto y calculadora */
+.campo-formulario { display: grid; gap: 0.35rem; max-width: 36rem; margin-top: 1.5rem; }
+.campo-formulario label { font-weight: 700; color: var(--cobalto); }
+.campo-formulario input, .campo-formulario select, .campo-formulario textarea { width: 100%; padding: 0.7rem 0.9rem; font: inherit; color: var(--cobalto-hondo); background: #fff; border: 2px solid var(--cobalto); border-radius: 3px; }
+.campo-formulario textarea { resize: vertical; }
+.campo-formulario :focus-visible, #formulario-contacto button:focus-visible { outline: 3px solid var(--cobalto); outline-offset: 3px; box-shadow: 0 0 0 3px var(--amarillo); }
+.error { font-size: 1.1rem; font-weight: 700; color: #a3201d; }
+#formulario-contacto button { margin: 1.75rem 0 1rem; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+#resultado-formulario { font-weight: 700; }
+#resultado-calculadora { max-width: 36rem; margin-top: 2rem; padding: 1.5rem; background: var(--celeste); border-left: 6px solid var(--amarillo); }
+#resultado-calculadora h2 { font-size: clamp(1.45rem, 2.2vw, 1.9rem); margin-bottom: 0.75rem; }
+
 /* Pie */
 .pie { padding: 3rem var(--margen); color: var(--esmalte); background: var(--cobalto-hondo); }
 .pie ul { display: flex; flex-wrap: wrap; gap: 0 2rem; margin: 0 0 1.5rem; padding: 0; list-style: none; }
