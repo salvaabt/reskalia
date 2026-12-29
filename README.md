@@ -49,7 +49,7 @@ El producto se articula en cuatro funciones principales basadas en nuestro estud
 
 ### 3. Tecnologías utilizadas
 - **contacto.js:** Gestiona el formulario de contacto y comprueba que los campos obligatorios estén correctamente rellenados, mostrando mensajes de error o confirmación.
-- **calculadora.js:** Permite calcular la resolución de salida de la tecnología DLSS según el modo de escalado seleccionado (Calidad, Equilibrado, Rendimiento o Ultra rendimiento).
+- **calculadora.js:** Muestra la resolución interna de DLSS en una pantalla 4K y el porcentaje de píxeles que dibuja la tarjeta, según el modo de escalado seleccionado (Calidad, Equilibrado, Rendimiento o Ultra rendimiento).
 - **HTML:** estructura y contenido de las páginas.
 - **CSS:** diseño, en una hoja global compartida (`css/style.css`). La guía de estilo está en `docs/DISENO.md`.
 - **Canva y Python:** las ilustraciones se generaron con IA en Canva. Con un script de Python se dividieron en azulejos y se hizo la versión a bloques.
