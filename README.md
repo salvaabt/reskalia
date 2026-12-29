@@ -48,7 +48,8 @@ El producto se articula en cuatro funciones principales basadas en nuestro estud
 - **Ian San Frutos, CMO y UX/UI Lead:** _pendiente._
 
 ### 3. Tecnologías utilizadas
-Pablo Oliveri (CTO)._calculadora y formulario._
+- **contacto.js:** Gestiona el formulario de contacto y comprueba que los campos obligatorios estén correctamente rellenados, mostrando mensajes de error o confirmación.
+- **calculadora.js:** Permite calcular la resolución de salida de la tecnología DLSS según el modo de escalado seleccionado (Calidad, Equilibrado, Rendimiento o Ultra rendimiento).
 - **HTML:** estructura y contenido de las páginas.
 - **CSS:** diseño, en una hoja global compartida (`css/style.css`). La guía de estilo está en `docs/DISENO.md`.
 - **Canva y Python:** las ilustraciones se generaron con IA en Canva. Con un script de Python se dividieron en azulejos y se hizo la versión a bloques.
@@ -68,7 +69,8 @@ _Pendiente (CMO)._
 **Tareas de cada integrante:**
 - **Salvador Abt:** repositorio, estructura, portada, base del diseño visual, página de equipo con el organigrama, perfil personal, publicación en GitHub Pages y esquema del README. Usó Claude (Opus 5.6, de Anthropic) para generar y revisar el código, redactar textos y guiarse con Git paso a paso. Lo eligió porque lo usa como un tutor personal: puede preguntarle cada duda hasta comprenderla. Como toda IA, comete errores y necesita supervisión: su primer diseño parecía una plantilla, propuso animaciones que quedaban forzadas y hubo que descartar, y tampoco conoce el enunciado ni al equipo si no se le explican. Por eso eligió él el estilo visual, descartó lo que no le convencía y revisó el resultado en la web publicada, donde detectó fallos que hubo que corregir. Su conclusión es que la IA ayuda a aprender más si se usa para comprender, y no solo para obtener el resultado.
 - **Pablo Cabezas:** desarrollo completo de la página de producto (`public/producto.html`) con los datos técnicos de DLSS y la tabla comparativa de planes, redacción de la página de ayuda y textos legales (`public/faq-legal.html`), creación de su ficha personal (`public/pablo-cabezas.html`) con su fotografía (`images/pablo-cabezas.jpg`) y redacción del apartado de diseño del producto y su seguimiento en el README. Usó Gemini (versión web gratuita) como apoyo para estructurar el código HTML, adaptar los datos técnicos del trabajo sobre DLSS y revisar los textos. Lo eligió por su rapidez para ajustar el contenido a las plantillas compartidas del grupo y por explicar paso a paso cada etiqueta y comando de Git. Como límites observó que no tiene acceso directo al repositorio ni a los archivos locales —por lo que hubo que pasarle las plantillas exactas del equipo para no alterar estilos ni inventar datos— y que requiere revisión manual de rutas, extensiones de archivo (`.jpeg` frente a `.jpg`) y bloques largos que podían quedar cortados al copiarlos.
-- **Pablo Oliveri:** Desarrollo de la página personal, creación del formulario de contacto con validación en JavaScript, desarrollo de la calculadora DLSS con sus cuatro modos de funcionamiento, comprobación de las funcionalidades y subida de las contribuciones al repositorio mediante Git y GitHub. Uso de ChatGPT (IA) como apoyo para generar, revisar y comprender el código.
+- **Pablo Oliveri:** Desarrollo de la página personal, creación del formulario de contacto con validación en JavaScript, desarrollo de la calculadora DLSS con sus cuatro modos de funcionamiento, comprobación de las funcionalidades y subida de las contribuciones al repositorio mediante Git y GitHub.
+Uso de ChatGPT (GPT-6) como apoyo para generar, revisar y comprender el código. Se utilizó principalmente para resolver dudas de programación, detectar errores y proponer soluciones. Entre sus limitaciones, algunas respuestas no se adaptaban completamente a la estructura del proyecto o contenían errores, por lo que fue necesario revisar, probar y modificar el código antes de utilizarlo.
 - **Ian San Frutos:** _pendiente._
 
 ### 6. Problemas encontrados
@@ -76,6 +78,7 @@ _Pendiente (CMO)._
 - **El primer diseño parecía una plantilla** y no mostraba qué hace el producto. Se rehízo con un mural que pasa de bloques a nítido, como hace DLSS.
 - **La web resultaba muy estática.** Se probaron dos versiones con animaciones (azulejos que giraban y un mural en movimiento), pero quedaban forzadas. Al final se optó por partes que controla el visitante y que explican el producto: el comparador, el esquema de modos a escala y el mapa de la web.
 - **Atribución de commits y rutas de imagen (Pablo Cabezas).** Al principio hubo que configurar el correo vinculado a GitHub en Git (`user.email`) para que los commits quedaran asociados correctamente a la cuenta, además de renombrar la fotografía de perfil de `.jpeg` a `.jpg` para que coincidiera exactamente con la ruta del HTML en GitHub Pages y hacer `git pull` antes de cada `git push` para sincronizar cambios con el resto del equipo.
+**Conflicto al actualizar el README con Git (Pablo Oliveri).** Uno de los problemas que encontré fue un conflicto de Git al actualizar el README, ya que había cambios realizados tanto en mi repositorio local como en el remoto. Para solucionarlo, utilicé `git pull --rebase`, revisé los cambios y resolví el conflicto antes de volver a subir los archivos con `git push`. Esto me ayudó a entender mejor cómo gestionar los cambios compartidos en un repositorio.
 - _Pendiente: añadir los problemas de cada integrante._
 
 ### 7. Conclusiones
