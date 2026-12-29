@@ -33,6 +33,8 @@ graph TD
 ## Documento de Diseño Detallado (DDD)
 
 ### 1. Diseño del producto
+Elegimos este producto porque en la Práctica 1 investigamos los gráficos acelerados con IA y vimos que no todas las tarjetas admiten las mismas funciones. El problema es que muchos jugadores activan los ajustes a ciegas y a veces el juego empeora: por ejemplo, Frame Generation con solo 30 FPS de base añade retardo. Necesitan saber qué pueden activar y por qué, sin ser expertos. Esa es la propuesta de valor de Reskalia: una recomendación clara para su equipo y su juego.
+
 Reskalia es un asistente web que traduce las tecnologías de renderizado neuronal de NVIDIA DLSS en recomendaciones claras según la tarjeta gráfica GeForce RTX, la resolución de pantalla (1080p, 1440p QHD o 4K) y el tipo de juego de cada usuario.
 
 El producto se articula en cuatro funciones principales basadas en nuestro estudio técnico sobre gráficos acelerados por IA:
@@ -55,6 +57,8 @@ El producto se articula en cuatro funciones principales basadas en nuestro estud
 - **Canva y Python:** las ilustraciones se generaron con IA en Canva. Con un script de Python se dividieron en azulejos y se hizo la versión a bloques.
 - **JavaScript:** `js/comparador.js` mueve la barra de la portada, que compara el mural a bloques con el nítido. 
 - **Git, GitHub y GitHub Pages:** control de versiones y publicación.
+
+**Qué aprendimos al usarlas.** Con HTML, a repetir la misma estructura en todas las páginas. Con CSS, a compartir una sola hoja de estilos para que la web sea coherente. Con JavaScript, a conectar cada script con su página y a validar un formulario. Con GitHub Pages, que las rutas y las extensiones de las imágenes tienen que coincidir exactamente. Y con Git, a hacer `git pull` antes de cada `git push`.
 
 ### 4. Selección de socios
 Elegimos cuatro empresas reales que cubren partes distintas del proyecto: NVIDIA (la tecnología), Epic Games (la creación de juegos con Unreal Engine), Valve (la tienda de juegos Steam) y PcComponentes (la venta de tarjetas gráficas). La más importante es NVIDIA, porque creó DLSS y todas nuestras recomendaciones tratan sobre su tecnología. No hay ningún acuerdo con ellas: son empresas con las que nos gustaría colaborar, y la página lo indica.
@@ -82,6 +86,9 @@ Uso de ChatGPT (GPT-6) como apoyo para generar, revisar y comprender el código.
 - **Empezar con Git y la terminal (Ian San Frutos).** Al principio no sabía usar Git ni la terminal. Lo resolvió siguiendo siempre la misma rutina: `git pull` antes de empezar, `git add` solo con sus archivos, `git commit` con un mensaje claro y `git push`. Así subió cada página por separado y sin conflictos.
 
 ### 7. Conclusiones
+**Valoración del grupo.** La web presenta el producto completo, pero la calculadora solo muestra los cuatro modos de DLSS en 4K. El siguiente paso sería que también tuviera en cuenta la tarjeta y el juego. En la colaboración, repartir las páginas por personas funcionó bien: los conflictos aparecieron en el README, que era el archivo que editábamos todos. En lo técnico, usar solo HTML, CSS y JavaScript, sin librerías, hizo la web más fácil de entender y de publicar.
+
+**Conclusión de cada integrante:**
 - **Salvador Abt:** he aprendido a organizar y repartir el trabajo de un grupo: quién hace cada página, en qué orden y para qué día. Lo más difícil fue entender Git y sus errores, como el GH007, que bloqueó la primera subida por la privacidad del correo. La próxima vez haría un boceto antes de programar, porque el diseño cambió varias veces y un dibujo previo habría ahorrado parte de ese trabajo.
 - **Pablo Cabezas:** he aprendido a trasladar un análisis técnico complejo sobre DLSS a una estructura web clara en HTML semántico manteniendo coherencia con la hoja de estilos compartida del equipo, así como a trabajar de forma coordinada en un mismo repositorio con Git (`add`, `commit`, `pull` y `push`). Lo más delicado fue cuidar los detalles de rutas, extensiones de archivo y sincronización antes de subir cambios para no pisar el trabajo de los demás.
 - **Pablo Oliveri:** He aprendido a desarrollar funcionalidades web con HTML y JavaScript y a trabajar con Git y GitHub en un proyecto compartido. Lo más difícil fue conectar correctamente los archivos y solucionar errores durante el desarrollo. La próxima vez intentaría planificar mejor el código y probar cada funcionalidad desde el principio para evitar problemas al final.
